@@ -1,0 +1,98 @@
+name: "✏️ 申请修改友链"
+description: 已收录友链的信息变更（换域名、换头像、改简介等）
+title: "[友链修改] "
+labels: ["友链", "修改"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        请提供**当初申请添加友链的那条 Issue 链接**（或邮件申请的原邮件），用于定位收录记录并验证身份；再勾选本次要改的内容，未变更项留空即可。
+
+        本渠道为 GitHub Issues，处理结果一律在**本 Issue 中回复通知，不通过邮件联系**；若你希望走邮件沟通，请改用邮件渠道申请。
+
+        修改申请在**每周日**统一处理，站点须持续满足须知要求（文章数 > 10、运营 > 3 个月、**原创占比 ≥ 80%** 等）。
+
+        **违规处理：156博客保留「先删除、先拉黑，再通知」的权利**；不再符合要求者会被暂时移除，达标后可再次申请。
+
+  - type: input
+    id: origin-issue
+    attributes:
+      label: 原申请 Issue 链接（或原邮件）
+      description: 请贴出你当初申请添加友链的那条 Issue 的 URL，便于核验收录记录与身份；若当初通过邮件申请，请在此说明原邮件的发件邮箱与发送时间
+      placeholder: https://github.com/bCreeper156/blog_assets/issues/123
+    validations:
+      required: true
+
+  - type: input
+    id: old-link
+    attributes:
+      label: 原博客链接
+      description: 本站友链页当前收录的那个地址（须与原申请记录一致）
+      placeholder: https://example.com
+    validations:
+      required: true
+
+  - type: dropdown
+    id: change-type
+    attributes:
+      label: 本次修改内容
+      multiple: true
+      options:
+        - 博客名称
+        - 博客简介
+        - 博客链接（换域名）
+        - 博客图标
+        - RSS 订阅链接
+    validations:
+      required: true
+
+  - type: input
+    id: new-name
+    attributes:
+      label: 新博客名称
+      placeholder: 不修改请留空
+
+  - type: input
+    id: new-link
+    attributes:
+      label: 新博客链接
+      placeholder: https://new.example.com
+
+  - type: input
+    id: new-avatar
+    attributes:
+      label: 新博客图标在线链接
+      description: 需为 https 图片外链
+      placeholder: https://new.example.com/avatar.png
+
+  - type: textarea
+    id: new-desc
+    attributes:
+      label: 新博客简介
+      placeholder: 不修改请留空
+
+  - type: input
+    id: new-rss
+    attributes:
+      label: 新 RSS 订阅链接
+      placeholder: https://new.example.com/atom.xml
+
+  - type: textarea
+    id: reason
+    attributes:
+      label: 修改原因
+      placeholder: 例如：更换域名 / 换主题后头像地址失效
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: 确认事项
+      options:
+        - label: 若修改了域名，我已在贵站友链页同步更新指向本站的链接
+          required: true
+        - label: 我知晓本渠道通过 GitHub Issue 通知，不通过邮件联系
+          required: true
+        - label: 我知晓 156博客 保留先删除、先拉黑再通知的权利，站点须持续满足须知要求
+          required: true

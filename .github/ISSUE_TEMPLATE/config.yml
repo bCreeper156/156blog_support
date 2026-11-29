@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 查看友链添加站长须知
+    url: https://156blog.pages.dev/articles/13/index.html
+    about: 提交前请先完整阅读要求与下线规则
+  - name: 查看友链页
+    url: https://156blog.pages.dev/links
+    about: 确认你的站点是否已在列表中
+  - name: 156博客主站
+    url: https://156blog.pages.dev/
+    about: 返回博客首页
