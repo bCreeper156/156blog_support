@@ -1,0 +1,105 @@
+name: "🔗 申请添加友链"
+description: 申请把你的博客加入 156博客 友链列表
+title: "[友链申请] "
+labels: ["友链", "待审核"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ## 申请前请阅读须知
+
+        > 详见《友链添加站长须知》，审核**每周日进行一次**。
+        >
+        > **本渠道为 GitHub Issues，审核结果、下线与拉黑通知一律在本 Issue 中回复，不会通过邮件联系。** 若你希望走邮件沟通，请改用邮件渠道申请。
+
+        **硬性要求：**
+
+        1. 您的网站必须有**多于 10 篇**文章的体量
+        2. 您的网站运营时间必须**大于 3 个月**
+        3. 文章**原创占比**需达到 **80%**（按文章数判断）
+        4. 若为**聚合站**，显眼位置必须有**直通博客按钮**
+        5. 站点必须是**博客**；非博客站点须满足第 4 条要求
+        6. 申请前请**先将本站加入贵站友链**，再提交本表单
+
+        **违规处理：156博客保留「先删除、先拉黑，再通知」的权利。**
+
+        - 被恶意网站攻击：第一时间在本 Issue 通知并提示立刻解决；未解决者将在周日删除友链，处理完毕可再次提交申请
+        - 自行发布色情、暴力等违规违法内容：周日第一时间删除友链并拉黑站点
+        - 不再符合上述要求：通知并暂时移除，达标后可再次提交申请
+
+  - type: checkboxes
+    id: precheck
+    attributes:
+      label: 自查确认（须全部勾选）
+      options:
+        - label: 我已在贵站友链页添加本站（https://156blog.pages.dev/），且页面可公开访问
+          required: true
+        - label: 我的站点文章数 > 10 篇，运营时间 > 3 个月
+          required: true
+        - label: 我的站点文章原创占比 ≥ 80%
+          required: true
+        - label: 我的站点为博客（或已按要求放置直通博客按钮）
+          required: true
+        - label: 我知晓本渠道通过 GitHub Issue 通知，不通过邮件联系
+          required: true
+        - label: 我知晓 156博客 保留先删除、先拉黑再通知的权利，且不定期回访验证
+          required: true
+        - label: 我知晓自行发布违规违法内容将导致删除友链并拉黑站点
+          required: true
+
+  - type: input
+    id: site-name
+    attributes:
+      label: 博客名称
+      description: 将展示在友链页，建议 2–10 个字
+      placeholder: 例如：某某的小站
+    validations:
+      required: true
+
+  - type: input
+    id: site-link
+    attributes:
+      label: 博客链接
+      description: 请填首页地址，需带 https://
+      placeholder: https://example.com
+    validations:
+      required: true
+
+  - type: input
+    id: site-avatar
+    attributes:
+      label: 博客图标在线链接
+      description: 需为可直接访问的图片外链（https 开头，建议正方形，≤ 200KB）
+      placeholder: https://example.com/avatar.png
+    validations:
+      required: true
+
+  - type: textarea
+    id: site-desc
+    attributes:
+      label: 博客简介
+      description: 一句话介绍，建议 20–50 字
+      placeholder: 一个记录前端学习与生活碎碎念的地方
+    validations:
+      required: true
+
+  - type: input
+    id: site-rss
+    attributes:
+      label: RSS 订阅链接（选填）
+      placeholder: https://example.com/atom.xml
+
+  - type: input
+    id: backlink
+    attributes:
+      label: 已添加本站友链的页面地址
+      description: 请贴出贵站友链页 URL，便于核验（必填）
+      placeholder: https://example.com/links
+    validations:
+      required: true
+
+  - type: textarea
+    id: extra
+    attributes:
+      label: 补充说明（选填）
+      description: 如为非博客站点，请在此说明直通博客按钮的位置。本 Issue 即为你日后的修改凭证，请妥善保存链接。
