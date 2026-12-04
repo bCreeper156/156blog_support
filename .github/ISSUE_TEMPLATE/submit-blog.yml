@@ -1,0 +1,56 @@
+name: 推荐博客加入探索列表
+description: 推荐一个高质量博客，审核通过后会展示在 156 博客的发现页
+title: "[博客推荐] "
+labels: ["blog-submit"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        谢谢推荐！请如实填写，我们会检查站点质量与图标可访问性。
+        带 * 为必填项。
+
+  - type: input
+    id: name
+    attributes:
+      label: 博客名称 *
+      description: 站点显示名称，2–20 字为宜
+      placeholder: 例如：某人的小站
+    validations:
+      required: true
+
+  - type: input
+    id: url
+    attributes:
+      label: 链接 *
+      description: 博客首页地址，需 https
+      placeholder: https://example.com
+    validations:
+      required: true
+
+  - type: textarea
+    id: intro
+    attributes:
+      label: 简介 *
+      description: 一句话介绍，建议 20–50 字，不要写广告
+      placeholder: 例如：记录前端与日常思考
+    validations:
+      required: true
+
+  - type: input
+    id: icon
+    attributes:
+      label: 透明图标 *
+      description: |
+        图标直链（PNG / SVG / WebP，建议正方形，保留透明通道）。
+        请填 https 链接，不要上传附件；后续我们可能做 CDN 缓存。
+      placeholder: https://example.com/icon.png
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: agree
+    attributes:
+      label: 授权与规则 *
+      options:
+        - label: 我同意官方有权在不事先通知的情况下，先删除我的条目（含违规、停更、图标失效等情形），事后再行通知。
+          required: true
