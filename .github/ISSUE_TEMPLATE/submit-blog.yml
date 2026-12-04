@@ -1,13 +1,14 @@
 name: 推荐博客加入探索列表
 description: 推荐一个高质量博客，审核通过后会展示在 156 博客的发现页
-title: "[博客推荐] "
+title: "博客推荐："
 labels: ["blog-submit"]
 body:
   - type: markdown
     attributes:
       value: |
         谢谢推荐！请如实填写，我们会检查站点质量与图标可访问性。
-        带 * 为必填项。
+
+        **请把上方标题补全为「博客推荐：你的博客名」**，带 `*` 为必填项。
 
   - type: input
     id: name
