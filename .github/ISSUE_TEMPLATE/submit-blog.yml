@@ -1,5 +1,5 @@
-name: 推荐博客加入探索列表
-description: 推荐一个高质量博客，审核通过后会展示在 156 博客的发现页
+name: "推荐博客加入探索列表"
+description: "推荐一个高质量博客，审核通过后会展示在 156 博客的发现页"
 title: "博客推荐："
 labels: ["blog-submit"]
 body:
