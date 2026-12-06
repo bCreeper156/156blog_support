@@ -13,7 +13,7 @@ body:
   - type: input
     id: name
     attributes:
-      label: 博客名称 *
+      label: 博客名称
       description: 站点显示名称，2–20 字为宜
       placeholder: 例如：某人的小站
     validations:
@@ -22,7 +22,16 @@ body:
   - type: input
     id: url
     attributes:
-      label: 链接 *
+      label: 链接
+      description: 博客首页地址，需 https
+      placeholder: https://example.com
+    validations:
+      required: true
+
+  - type: input
+    id: rss_url
+    attributes:
+      label: RSS链接
       description: 博客首页地址，需 https
       placeholder: https://example.com
     validations:
@@ -31,16 +40,37 @@ body:
   - type: textarea
     id: intro
     attributes:
-      label: 简介 *
+      label: 简介
       description: 一句话介绍，建议 20–50 字，不要写广告
       placeholder: 例如：记录前端与日常思考
+    validations:
+      required: true
+
+- type: dropdown
+  id: type
+  attributes:
+    label: 博客类型
+    options:
+      - 技术
+      - 生活
+      - 技术与生活
+      - 其他（需填写下一栏）
+  validations:
+    required: true
+    
+  - type: textarea
+    id: type_other
+    attributes:
+      label: 博客类型（若上一栏没选“其他”，再写一遍类型即可）
+      description: 写下你的博客类型（若上一栏没选“其他”，再写一遍类型即可）
+      placeholder: 例如：技术
     validations:
       required: true
 
   - type: input
     id: icon
     attributes:
-      label: 透明图标 *
+      label: 透明图标
       description: |
         图标直链（PNG / SVG / WebP，建议正方形，保留透明通道）。
         请填 https 链接，不要上传附件；后续我们可能做 CDN 缓存。
@@ -51,7 +81,7 @@ body:
   - type: checkboxes
     id: agree
     attributes:
-      label: 授权与规则 *
+      label: 授权与规则
       options:
         - label: 我同意官方有权在不事先通知的情况下，先删除我的条目（含违规、停更、图标失效等情形），事后再行通知。
           required: true
