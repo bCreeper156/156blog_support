@@ -1,7 +1,7 @@
 const BLOGS = [
-  { name: '阮一峰的网络日志', url: 'https://www.ruanyifeng.com/blog/', desc: '科技与人文随笔，长期更新的个人博客。' },
-  { name: '酷壳 CoolShell', url: 'https://coolshell.cn/', desc: '陈皓的技术博客，聚焦编程、架构与工程思考。' },
-  { name: '少数派', url: 'https://sspai.com/', desc: '高效工作与数字生活方式社区。' }
+  { name: '羊角快车blog', url: 'https://jiaoblog.dpdns.org/', desc: '把有用的东西，合成你需要的模样' },
+  { name: 'YuJing的记忆终端', url: 'https://yujingblog.top/', desc: '记一些无用的日常，和有光的时刻。' },
+  { name: '咸鱼小窝', url: 'https://blog.fishqaq.com/', desc: 'Think Different' }
 ];
 
 let currentPick = null;

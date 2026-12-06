@@ -28,9 +28,10 @@
 
   <main class="shuttle-box submit-box">
     <h4>添加收录</h4>
-    <p class="submit-note">填写后表单会提交到 GitHub，并预填好 Issue 内容；你只需在 GitHub 上点击「Submit new issue」即可完成。</p>
+    <p class="submit-note">填写后表单会按「提交博客」模板跳转到 GitHub，并预填好 Issue 内容；你只需在 GitHub 上点击「Submit new issue」即可完成。</p>
 
     <form id="submitForm" action="https://github.com/bCreeper156/156blog_support/issues/new" method="get" target="_blank">
+      <input type="hidden" name="template" value="submit-blog.yml">
       <input type="hidden" name="title" id="issueTitle">
       <input type="hidden" name="body" id="issueBody">
 
@@ -68,7 +69,7 @@
         <button class="btn waves-effect waves-light" type="submit">
           <i class="material-icons left">send</i>提交到 GitHub
         </button>
-        <a href="https://github.com/bCreeper156/156blog_support/issues" class="btn-flat waves-effect" target="_blank" rel="noopener">直接前往 Issues</a>
+        <a href="https://github.com/bCreeper156/156blog_support/issues/new?template=submit-blog.yml" class="btn-flat waves-effect" target="_blank" rel="noopener">直接前往投稿模板</a>
       </div>
     </form>
 
