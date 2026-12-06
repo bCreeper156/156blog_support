@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>个人博客随机穿梭</title>
+
+  <link rel="stylesheet" href="../assets/css/materialize.min.css">
+  <link rel="stylesheet" href="../assets/css/roboto.css">
+  <link rel="stylesheet" href="../assets/css/material-icons.css">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../animations.css">
+  <script src="../theme.js"></script>
+</head>
+<body class="shuttle-page">
+
+  <nav>
+    <div class="nav-wrapper">
+      <a href="../index.html" class="brand-logo center">
+        <i class="material-icons">rss_feed</i>个人博客随机穿梭
+      </a>
+      <ul id="nav-mobile" class="right">
+        <li><a href="../index.html" class="waves-effect waves-light">返回聚合</a></li>
+        <li><a href="../submit.html" class="waves-effect waves-light" target="_blank" rel="noopener">添加收录</a></li>
+        <li><a href="#" id="darkModeToggle" class="waves-effect waves-light" title="切换暗黑模式"><i class="material-icons">brightness_4</i></a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="shuttle-box">
+    <h4>个人博客随机穿梭</h4>
+    <p class="shuttle-note">本站收录的不只是文章，也收录个人博客。点击下方按钮随机抽取一个，确认后在新标签页打开。</p>
+    <button id="shuttleBtn" class="btn waves-effect waves-light" type="button">
+      <i class="material-icons left">shuffle</i>随机穿梭
+    </button>
+
+    <div id="shuttleResult" class="shuttle-result" role="dialog" aria-live="polite" aria-labelledby="resultTitle">
+      <h5 id="resultTitle">随机到：<span id="resultName"></span></h5>
+      <p id="resultDesc" class="shuttle-note"></p>
+      <p class="shuttle-url">地址：<span id="resultUrl"></span></p>
+      <div class="shuttle-actions">
+        <button id="confirmShuttle" class="btn waves-effect waves-light" type="button">
+          <i class="material-icons left">open_in_new</i>确认穿梭
+        </button>
+        <button id="rerollShuttle" class="btn-flat waves-effect" type="button">再随机一次</button>
+        <button id="cancelShuttle" class="btn-flat waves-effect" type="button">取消</button>
+      </div>
+      <p class="shuttle-tip">点击「确认穿梭」将在新标签页打开外部站点。</p>
+    </div>
+    <p class="shuttle-note">想被收录？<a href="../submit.html" target="_blank" rel="noopener">前往 GitHub Issues 添加</a></p>
+  </main>
+
+  <section class="disclaimer-block">
+    <h6>免责声明</h6>
+    <p>本站仅提供博客入口跳转，不拥有、运营或背书所列博客。博客内容版权归原作者所有；访问外部站点产生的一切行为与风险由访问者自行承担。若博主不希望被收录，请通过上方「添加收录」表单说明，我们会及时处理。</p>
+  </section>
+
+  <script src="../assets/js/materialize.min.js"></script>
+  <script src="go.js"></script>
+</body>
+</html>

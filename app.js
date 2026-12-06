@@ -1,0 +1,186 @@
+// ========== 博客源配置 ==========
+const SOURCES = [
+  { name: '阮一峰的网络日志', url: 'https://www.ruanyifeng.com/blog/atom.xml', home: 'https://www.ruanyifeng.com/blog/', category: '技术', desc: '科技与人文随笔' },
+  { name: '酷壳 CoolShell', url: 'https://coolshell.cn/feed', home: 'https://coolshell.cn/', category: '技术', desc: '编程与架构思考' },
+  { name: '少数派', url: 'https://sspai.com/feed', home: 'https://sspai.com/', category: '效率', desc: '高效数字生活' }
+];
+
+let allPosts = [];
+let activeCategory = '全部';
+
+// ========== 初始化 ==========
+document.addEventListener('DOMContentLoaded', () => {
+  renderBlogList();
+  initChips();
+  bindEvents();
+  loadAllFeeds();
+});
+
+function bindEvents() {
+  document.getElementById('searchInput').addEventListener('input', filterPosts);
+
+  document.getElementById('categoryChips').addEventListener('click', e => {
+    const chip = e.target.closest('.chip');
+    if (chip) filterByCategory(chip.dataset.category);
+  });
+}
+
+// ========== 加载所有 RSS ==========
+async function loadAllFeeds() {
+  document.getElementById('loader').classList.add('is-visible');
+  document.getElementById('blogGrid').innerHTML = '';
+
+  const promises = SOURCES.map(source =>
+    fetchFeed(source.url, source.name, source.category)
+      .catch(err => {
+        console.warn(`加载失败: ${source.name}`, err);
+        return [];
+      })
+  );
+
+  const results = await Promise.all(promises);
+  allPosts = results.flat().sort((a, b) => new Date(b.date) - new Date(a.date));
+
+  document.getElementById('loader').classList.remove('is-visible');
+  renderPosts(allPosts);
+}
+
+// ========== 抓取单个 RSS ==========
+async function fetchFeed(rssUrl, sourceName, category) {
+  const apiUrl = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(rssUrl)}`;
+  const res = await fetch(apiUrl);
+  const data = await res.json();
+
+  if (data.status !== 'ok') return [];
+
+  return data.items.map(item => ({
+    title: item.title || '无标题',
+    link: item.link || '#',
+    description: stripHtml(item.description || item.content || '').slice(0, 150) + '...',
+    date: item.pubDate || '',
+    author: item.author || sourceName,
+    category: category,
+    thumbnail: item.thumbnail || extractImage(item.description || item.content || '')
+  }));
+}
+
+// ========== 渲染卡片 ==========
+function renderPosts(posts, animate = true) {
+  const grid = document.getElementById('blogGrid');
+  const empty = document.getElementById('emptyState');
+
+  if (posts.length === 0) {
+    grid.innerHTML = '';
+    empty.classList.add('is-visible');
+    return;
+  }
+  empty.classList.remove('is-visible');
+
+  grid.innerHTML = posts.map((post, i) => `
+    <div class="card${animate ? ` m2-fade-up m2-stagger-${(i % 8) + 1}` : ''}">
+      ${post.thumbnail ? `<div class="card-thumb"><img src="${post.thumbnail}" alt=""></div>` : ''}
+      <div class="card-content">
+        <div class="card-title">${escapeHtml(post.title)}</div>
+        <div class="card-subtitle">${escapeHtml(post.author)} · ${formatDate(post.date)}</div>
+        <div class="card-description">${escapeHtml(post.description)}</div>
+      </div>
+      <div class="card-action">
+        <a href="${post.link}" target="_blank">阅读全文 <i class="material-icons">arrow_forward</i></a>
+        <span class="chip">${post.category}</span>
+      </div>
+    </div>
+  `).join('');
+
+  grid.querySelectorAll('.card-thumb img').forEach(img => {
+    img.addEventListener('error', () => img.parentElement.classList.add('hidden'));
+  });
+}
+
+// ========== 已收录博客 ==========
+function renderBlogList(blogs = SOURCES) {
+  const list = document.getElementById('siteBlogList');
+  const empty = document.getElementById('blogEmpty');
+
+  if (blogs.length === 0) {
+    list.innerHTML = '';
+    empty.classList.add('is-visible');
+    return;
+  }
+  empty.classList.remove('is-visible');
+
+  list.innerHTML = blogs.map((b, i) =>
+    `<a href="${b.home}" class="site-blog-item m2-fade-up m2-stagger-${(i % 8) + 1} waves-effect" target="_blank" rel="noopener">
+      <span class="blog-avatar"><i class="material-icons">blog</i></span>
+      <span class="blog-meta">
+        <span class="blog-name">${b.name}</span>
+        <span class="blog-desc">${b.desc}</span>
+      </span>
+      <span class="blog-cat">${b.category}</span>
+    </a>`
+  ).join('');
+}
+
+// ========== 分类标签 ==========
+function initChips() {
+  const categories = ['全部', ...new Set(SOURCES.map(s => s.category))];
+  const container = document.getElementById('categoryChips');
+  container.innerHTML = categories.map((c, i) =>
+    `<span class="chip m2-fade-up m2-stagger-${(i % 8) + 1} waves-effect ${c === '全部' ? 'active' : ''}" data-category="${c}">${c}</span>`
+  ).join('');
+}
+
+function filterByCategory(category) {
+  activeCategory = category;
+  document.querySelectorAll('#categoryChips .chip').forEach(c => {
+    c.classList.toggle('active', c.dataset.category === category);
+  });
+  filterPosts();
+}
+
+// ========== 搜索 + 筛选 ==========
+function filterPosts() {
+  const keyword = document.getElementById('searchInput').value.toLowerCase();
+
+  const filteredBlogs = SOURCES.filter(b =>
+    (activeCategory === '全部' || b.category === activeCategory) &&
+    (!keyword || b.name.toLowerCase().includes(keyword))
+  );
+  renderBlogList(filteredBlogs);
+
+  let filtered = allPosts;
+
+  if (activeCategory !== '全部') {
+    filtered = filtered.filter(p => p.category === activeCategory);
+  }
+  if (keyword) {
+    filtered = filtered.filter(p =>
+      p.title.toLowerCase().includes(keyword) ||
+      p.description.toLowerCase().includes(keyword)
+    );
+  }
+
+  renderPosts(filtered, false);
+}
+
+// ========== 工具函数 ==========
+function stripHtml(html) {
+  const tmp = document.createElement('div');
+  tmp.innerHTML = html;
+  return tmp.textContent || tmp.innerText || '';
+}
+
+function escapeHtml(text) {
+  const map = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' };
+  return text.replace(/[&<>"']/g, m => map[m]);
+}
+
+function formatDate(dateStr) {
+  if (!dateStr) return '';
+  const d = new Date(dateStr);
+  return d.toLocaleDateString('zh-CN', { year: 'numeric', month: 'short', day: 'numeric' });
+}
+
+function extractImage(html) {
+  const match = html.match(/<img[^>]+src="([^">]+)"/);
+  return match ? match[1] : '';
+}

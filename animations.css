@@ -1,0 +1,133 @@
+/* ========== Material Design 2 动效令牌 ========== */
+:root {
+  --m2-ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --m2-ease-decelerate: cubic-bezier(0, 0, 0.2, 1);
+  --m2-ease-accelerate: cubic-bezier(0.4, 0, 1, 1);
+  --m2-dur-short: 150ms;
+  --m2-dur-medium: 250ms;
+  --m2-dur-long: 350ms;
+  --m2-stagger-step: 40ms;
+}
+
+/* ========== 关键帧 ========== */
+@keyframes m2-fade-up {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes m2-slide-down {
+  from { opacity: 0; transform: translateY(-100%); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes m2-scale-in {
+  from { opacity: 0; transform: scale(0.96); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* ========== 通用动画类 ========== */
+.m2-fade-up {
+  animation: m2-fade-up var(--m2-dur-medium) var(--m2-ease-decelerate) both;
+}
+
+.m2-scale-in {
+  animation: m2-scale-in var(--m2-dur-medium) var(--m2-ease-decelerate) both;
+}
+
+.m2-stagger-1 { animation-delay: calc(var(--m2-stagger-step) * 1); }
+.m2-stagger-2 { animation-delay: calc(var(--m2-stagger-step) * 2); }
+.m2-stagger-3 { animation-delay: calc(var(--m2-stagger-step) * 3); }
+.m2-stagger-4 { animation-delay: calc(var(--m2-stagger-step) * 4); }
+.m2-stagger-5 { animation-delay: calc(var(--m2-stagger-step) * 5); }
+.m2-stagger-6 { animation-delay: calc(var(--m2-stagger-step) * 6); }
+.m2-stagger-7 { animation-delay: calc(var(--m2-stagger-step) * 7); }
+.m2-stagger-8 { animation-delay: calc(var(--m2-stagger-step) * 8); }
+
+/* ========== 页面级入场 ========== */
+nav {
+  animation: m2-slide-down var(--m2-dur-medium) var(--m2-ease-decelerate) both;
+}
+
+.search-container {
+  animation: m2-fade-up var(--m2-dur-medium) var(--m2-ease-decelerate) 80ms both;
+}
+
+.category-bar {
+  animation: m2-fade-up var(--m2-dur-medium) var(--m2-ease-decelerate) 120ms both;
+}
+
+.shuttle-box,
+.submit-box {
+  animation: m2-fade-up var(--m2-dur-long) var(--m2-ease-decelerate) 100ms both;
+}
+
+.site-footer {
+  animation: m2-fade-up var(--m2-dur-medium) var(--m2-ease-decelerate) 180ms both;
+}
+
+/* ========== 加载态 / 空状态 ========== */
+.loader.is-visible,
+.empty-state.is-visible,
+.blog-empty.is-visible,
+.submit-result.is-visible {
+  display: block;
+  animation: m2-fade-up var(--m2-dur-medium) var(--m2-ease-decelerate) both;
+}
+
+.shuttle-result.is-visible {
+  animation: m2-scale-in var(--m2-dur-medium) var(--m2-ease-decelerate) both;
+}
+
+/* ========== 交互反馈 ========== */
+.card {
+  transition: box-shadow var(--m2-dur-medium) var(--m2-ease-standard),
+              transform var(--m2-dur-short) var(--m2-ease-standard),
+              background-color var(--m2-dur-medium) var(--m2-ease-standard),
+              border-color var(--m2-dur-medium) var(--m2-ease-standard);
+}
+
+.card:hover { transform: translateY(-4px); }
+
+.site-blog-item {
+  transition: box-shadow var(--m2-dur-medium) var(--m2-ease-standard),
+              background-color var(--m2-dur-medium) var(--m2-ease-standard);
+}
+
+.site-blog-item:hover { transform: translateY(-3px); }
+
+#categoryChips .chip {
+  transition: transform var(--m2-dur-short) var(--m2-ease-standard),
+              background-color var(--m2-dur-short) var(--m2-ease-standard),
+              color var(--m2-dur-short) var(--m2-ease-standard);
+}
+
+#categoryChips .chip:active {
+  transform: scale(0.96);
+}
+
+#categoryChips .chip.waves-effect,
+.site-blog-item.waves-effect {
+  position: relative;
+  overflow: hidden;
+}
+
+body {
+  transition: background-color var(--m2-dur-medium) var(--m2-ease-standard);
+}
+
+html.dark-mode .card,
+html.dark-mode .search-container,
+html.dark-mode .shuttle-box {
+  transition: background-color var(--m2-dur-medium) var(--m2-ease-standard),
+              color var(--m2-dur-medium) var(--m2-ease-standard);
+}
+
+/* ========== 尊重系统减弱动效设置 ========== */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

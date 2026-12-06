@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>博客聚合 · Blog Aggregator</title>
+
+  <!-- 本地资源：Materialize CSS -->
+  <link rel="stylesheet" href="/assets/css/materialize.min.css">
+  <!-- 本地资源：Roboto 字体 -->
+  <link rel="stylesheet" href="/assets/css/roboto.css">
+  <!-- 本地资源：Material Icons -->
+  <link rel="stylesheet" href="/assets/css/material-icons.css">
+  <!-- 本站样式 -->
+  <link rel="stylesheet" href="/style.css">
+  <!-- M2 动效系统 -->
+  <link rel="stylesheet" href="/animations.css">
+  <!-- 防闪白：渲染前应用主题 -->
+  <script src="/theme.js"></script>
+</head>
+<body>
+
+  <!-- 顶部导航 -->
+  <nav>
+    <div class="nav-wrapper">
+      <a href="#" class="brand-logo center">
+        <i class="material-icons">rss_feed</i>博客聚合
+      </a>
+      <ul id="nav-mobile" class="right">
+        <li><a href="/blog/go.html" class="waves-effect waves-light" title="个人博客随机穿梭">随机穿梭</a></li>
+        <li><a href="/submit.html" class="waves-effect waves-light" target="_blank" rel="noopener" title="添加收录">添加收录</a></li>
+        <li><a href="#" id="darkModeToggle" class="waves-effect waves-light" title="切换暗黑模式"><i class="material-icons">brightness_4</i></a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- 搜索栏 -->
+  <div class="search-container">
+    <div class="input-field">
+      <i class="material-icons prefix search-prefix">search</i>
+      <input id="searchInput" type="text" placeholder="搜索博客名称或文章标题..." autocomplete="off">
+    </div>
+  </div>
+
+  <!-- 已收录博客 -->
+  <section class="blogs-section container">
+    <div class="section-title"><i class="material-icons">dashboard</i>已收录博客</div>
+    <div id="siteBlogList" class="site-blog-list"></div>
+    <p id="blogEmpty" class="blog-empty">没有匹配的博客</p>
+  </section>
+
+  <!-- 分类筛选 -->
+  <div class="container category-bar">
+    <div id="categoryChips" class="category-chips"></div>
+  </div>
+
+  <!-- 加载动画 -->
+  <div class="loader" id="loader">
+    <div class="preloader-wrapper active">
+      <div class="spinner-layer spinner-blue">
+        <div class="circle-clipper left"><div class="circle"></div></div>
+        <div class="gap-patch"><div class="circle"></div></div>
+        <div class="circle-clipper right"><div class="circle"></div></div>
+      </div>
+    </div>
+    <p class="loader-text">正在加载博客内容...</p>
+  </div>
+
+  <!-- 最新文章 -->
+  <div class="container articles-heading">
+    <div class="section-title"><i class="material-icons">article</i>最新文章</div>
+  </div>
+
+  <!-- 博客卡片网格 -->
+  <div class="blog-grid" id="blogGrid"></div>
+
+  <!-- 空状态 -->
+  <div class="empty-state" id="emptyState">
+    <i class="material-icons">inbox</i>
+    <p>没有找到匹配的文章</p>
+  </div>
+
+  <!-- 收录说明 -->
+  <footer class="site-footer">
+    <span>本站不仅收录技术文章，也收录个人博客。</span>
+    <a href="/blog/go.html">个人博客随机穿梭</a>
+    <a href="/submit.html" target="_blank" rel="noopener">添加收录请提交 Issue</a>
+  </footer>
+
+  <!-- 本地资源：Materialize JS -->
+  <script src="/assets/js/materialize.min.js"></script>
+  <!-- 本站脚本 -->
+  <script src="/app.js"></script>
+
+</body>
+</html>
