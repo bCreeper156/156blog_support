@@ -32,8 +32,8 @@ body:
     id: rss_url
     attributes:
       label: RSS链接
-      description: 博客首页地址，需 https
-      placeholder: https://example.com
+      description: RSS 订阅地址，需 https
+      placeholder: https://example.com/feed.xml
     validations:
       required: true
 
@@ -46,23 +46,23 @@ body:
     validations:
       required: true
 
-- type: dropdown
-  id: type
-  attributes:
-    label: 博客类型
-    options:
-      - 技术
-      - 生活
-      - 技术与生活
-      - 其他（需填写下一栏）
-  validations:
-    required: true
-    
+  - type: dropdown
+    id: type
+    attributes:
+      label: 博客类型
+      options:
+        - 技术
+        - 生活
+        - 技术与生活
+        - 其他（需填写下一栏）
+    validations:
+      required: true
+
   - type: textarea
     id: type_other
     attributes:
-      label: 博客类型（若上一栏没选“其他”，再写一遍类型即可）
-      description: 写下你的博客类型（若上一栏没选“其他”，再写一遍类型即可）
+      label: 博客类型补充
+      description: 若上一栏选择了「其他」，请在此填写具体类型；否则再写一遍所选类型即可。
       placeholder: 例如：技术
     validations:
       required: true
