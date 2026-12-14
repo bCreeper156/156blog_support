@@ -1,9 +1,10 @@
 // ========== 博客源配置 ==========
 const SOURCES = [
-  { name: '阮一峰的网络日志', url: 'https://www.ruanyifeng.com/blog/atom.xml', home: 'https://www.ruanyifeng.com/blog/', category: '技术', desc: '科技与人文随笔' },
-  { name: '酷壳 CoolShell', url: 'https://coolshell.cn/feed', home: 'https://coolshell.cn/', category: '技术', desc: '编程与架构思考' },
-  { name: '少数派', url: 'https://sspai.com/feed', home: 'https://sspai.com/', category: '效率', desc: '高效数字生活' }
+  { name: '羊角快车blog', url: 'https://jiaoblog.dpdns.org/rss.xml', home: 'https://jiaoblog.dpdns.org/', category: '技术', desc: '白嫖界顶峰' },
+  { name: 'YuJing的记忆终端', url: 'https://yujingblog.top/rss.xml', home: 'https://yujingblog.top/', category: '人文', desc: '科技与人文随笔' },
+  { name: '咸鱼小窝', url: 'https://blog.fishqaq.com/rss.xml', home: 'https://blog.fishqaq.com/', category: '技术', desc: '啥都写' }
 ];
+
 
 let allPosts = [];
 let activeCategory = '全部';
