@@ -28,14 +28,14 @@
 
         /* 主容器 —— 简约卡片感 */
         .support-container {
-            max-width: 1000px;
+            max-width: 780px;
             width: 100%;
-            background-color: #ffffffd9;  /* 半透明白，让底色微微透出 */
-            backdrop-filter: blur(2px);    /* 极轻微玻璃感，保持简约 */
+            background-color: #ffffffd9;
+            backdrop-filter: blur(2px);
             border-radius: 36px;
-            padding: 2.5rem 2rem;
+            padding: 2.8rem 2.4rem;
             box-shadow: 0 12px 30px rgba(30, 58, 46, 0.08), 0 4px 10px rgba(30, 58, 46, 0.02);
-            border: 1px solid #d0e6d0;     /* 极淡的绿边框 */
+            border: 1px solid #d0e6d0;
         }
 
         /* 头部区域 */
@@ -44,7 +44,7 @@
             flex-wrap: wrap;
             align-items: baseline;
             justify-content: space-between;
-            margin-bottom: 2rem;
+            margin-bottom: 1.8rem;
             padding-bottom: 1rem;
             border-bottom: 2px solid #c8e0c8;
         }
@@ -53,12 +53,12 @@
             font-size: 2.2rem;
             font-weight: 500;
             letter-spacing: -0.02em;
-            color: #1e4a2e;              /* 深苔绿 */
+            color: #1e4a2e;
         }
 
         .blog-title span {
             font-weight: 300;
-            color: #5b8c6f;              /* 浅灰绿，作为点缀 */
+            color: #5b8c6f;
             font-size: 1.6rem;
             margin-left: 0.4rem;
         }
@@ -77,7 +77,7 @@
         /* 支持标语 */
         .tagline {
             font-size: 1.2rem;
-            margin-bottom: 2.5rem;
+            margin-bottom: 2.2rem;
             color: #2f5e44;
             font-weight: 350;
             border-left: 6px solid #95c9a5;
@@ -85,40 +85,37 @@
             background: linear-gradient(to right, #f0f9f0, transparent);
         }
 
-        /* 卡片网格 —— 核心支持区 */
-        .support-grid {
+        /* 入口卡片区 —— 只保留两个核心入口 */
+        .entry-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
             gap: 1.8rem;
-            margin: 2.2rem 0 2rem;
+            margin: 2rem 0 1.5rem;
         }
 
-        /* 每个支持卡片 */
-        .support-card {
+        .entry-card {
             background: #fafffa;
             border-radius: 24px;
             padding: 1.8rem 1.5rem;
             border: 1px solid #c8e2c8;
             transition: all 0.2s ease;
             box-shadow: 0 2px 8px rgba(60, 100, 70, 0.02);
+            text-align: center;
         }
 
-        /* 简约悬停效果 —— 仅轻微抬升，不花哨 */
-        .support-card:hover {
+        .entry-card:hover {
             border-color: #8abb9a;
             background: #ffffff;
             box-shadow: 0 10px 20px -8px rgba(50, 90, 60, 0.12);
             transform: translateY(-3px);
         }
 
-        /* 卡片图标区（纯文字/符号，不使用图片） */
         .card-icon {
             font-size: 2.4rem;
             line-height: 1;
             margin-bottom: 1rem;
-            color: #4f8e6b;              /* 中等绿 */
+            color: #4f8e6b;
             font-weight: 300;
-            letter-spacing: 2px;
         }
 
         .card-title {
@@ -134,74 +131,33 @@
             margin-bottom: 1.4rem;
         }
 
-        /* 支持按钮 —— 绿色系圆润按钮 */
-        .btn-support {
-            display: inline-block;
-            padding: 0.5rem 1.3rem;
+        /* 统一入口按钮样式 */
+        .entry-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.6rem 1.6rem;
             background-color: #e3f3e3;
             border: 1px solid #a6c9a6;
             border-radius: 40px;
             color: #1f4a2e;
-            font-size: 0.9rem;
+            font-size: 0.95rem;
             font-weight: 500;
             text-decoration: none;
             transition: background 0.15s, border-color 0.15s, color 0.15s;
-            cursor: default;            /* 因为是静态展示，不需要真实链接指针 */
         }
 
-        .btn-support:hover {
+        .entry-btn:hover {
             background-color: #c9e6c9;
             border-color: #7ea87e;
             color: #0d331c;
-        }
-
-        /* 附加支持信息条 —— 简约横条 */
-        .support-extra {
-            background-color: #eef7ee;
-            border-radius: 40px;
-            padding: 1.2rem 1.8rem;
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: space-between;
-            margin: 2.5rem 0 1.8rem;
-            border: 1px solid #c0dcc0;
-        }
-
-        .extra-text {
-            font-weight: 400;
-            color: #1e462e;
-        }
-
-        .extra-text strong {
-            font-weight: 600;
-            color: #1c3f28;
-            background: #d8eed8;
-            padding: 0.1rem 0.5rem;
-            border-radius: 30px;
-            margin-right: 0.2rem;
-        }
-
-        .extra-contact {
-            display: flex;
-            gap: 1.5rem;
-            color: #2e5d40;
-            font-size: 0.95rem;
-        }
-
-        .extra-contact span {
-            border-left: 1px solid #b8d2b8;
-            padding-left: 1.2rem;
-        }
-
-        .extra-contact span:first-child {
-            border-left: none;
-            padding-left: 0;
+            transform: translateY(-1px);
         }
 
         /* 页脚 —— 极简 */
         .blog-footer {
-            margin-top: 1.8rem;
+            margin-top: 2rem;
             padding-top: 1.5rem;
             border-top: 2px solid #cde2cd;
             display: flex;
@@ -229,7 +185,7 @@
         }
 
         /* 响应式微调 */
-        @media (max-width: 650px) {
+        @media (max-width: 600px) {
             body {
                 padding: 1rem;
             }
@@ -242,48 +198,15 @@
             .blog-title span {
                 font-size: 1.3rem;
             }
-            .support-extra {
-                flex-direction: column;
-                align-items: flex-start;
-                gap: 0.8rem;
-                border-radius: 28px;
-            }
-            .extra-contact span {
-                border-left: none;
-                padding-left: 0;
-            }
-            .extra-contact {
-                flex-wrap: wrap;
-                gap: 0.8rem 1.5rem;
-            }
-        }
-
-        @media (max-width: 400px) {
             .blog-header {
                 flex-direction: column;
                 align-items: flex-start;
-                gap: 0.6rem;
+                gap: 0.8rem;
             }
             .support-badge {
                 align-self: flex-start;
             }
         }
-
-        /* 一些装饰性绿色小细节 —— 完全内联，无外部依赖 */
-        .support-card .card-icon::before {
-            content: "○";
-            font-size: 0.8rem;
-            vertical-align: middle;
-            margin-right: 6px;
-            color: #9ec3a9;
-            font-weight: 300;
-        }
-
-        /* 卡片单独装饰——让不同卡片图标区略有变化，但保持统一绿色 */
-        .support-card:nth-child(1) .card-icon::before { content: "◈"; color: #6f9e82; }
-        .support-card:nth-child(2) .card-icon::before { content: "◈"; color: #6f9e82; }
-        .support-card:nth-child(3) .card-icon::before { content: "◈"; color: #6f9e82; }
-        .support-card:nth-child(4) .card-icon::before { content: "◈"; color: #6f9e82; }
     </style>
 </head>
 <body>
@@ -296,49 +219,28 @@
 
         <!-- 简洁标语 -->
         <div class="tagline">
-            🌱 需要帮助？我们提供清晰、友好的支持。
+            🌱 需要帮助？欢迎通过以下方式联系我们。
         </div>
 
-        <!-- 核心支持卡片 —— 四个服务方向 -->
-        <div class="support-grid">
-            <!-- 卡片 1：文档与指南 -->
-            <div class="support-card">
-                <div class="card-icon">📘</div>
-                <h2 class="card-title">帮助文档</h2>
-                <p class="card-desc">从入门到进阶，快速找到使用指南与常见问题解答。</p>
-                <span class="btn-support">查看文档 →</span>
+        <!-- 仅保留两个核心入口：博客世界 + QQ群 -->
+        <div class="entry-grid">
+            <!-- 入口 1：博客世界 -->
+            <div class="entry-card">
+                <div class="card-icon">🌐</div>
+                <h2 class="card-title">博客世界</h2>
+                <p class="card-desc">返回博客世界，继续浏览精彩内容。</p>
+                <a href="/blog_world.html" class="entry-btn" target="_blank" rel="noopener">
+                    进入博客世界 →
+                </a>
             </div>
-            <!-- 卡片 2：社区与讨论 -->
-            <div class="support-card">
-                <div class="card-icon">💬</div>
-                <h2 class="card-title">社区支持</h2>
-                <p class="card-desc">在156博客社区提问，与热心用户和开发者交流。</p>
-                <span class="btn-support">进入社区 →</span>
-            </div>
-            <!-- 卡片 3：工单与反馈 -->
-            <div class="support-card">
-                <div class="card-icon">📬</div>
-                <h2 class="card-title">提交工单</h2>
-                <p class="card-desc">遇到技术问题？直接提交工单，我们会在24h内响应。</p>
-                <span class="btn-support">新建工单 →</span>
-            </div>
-            <!-- 卡片 4：博客状态 -->
-            <div class="support-card">
-                <div class="card-icon">🌿</div>
-                <h2 class="card-title">服务状态</h2>
-                <p class="card-desc">实时查看博客服务健康状态与近期维护公告。</p>
-                <span class="btn-support">检查状态 →</span>
-            </div>
-        </div>
-
-        <!-- 额外支持信息条 —— 联系方式/响应时间 -->
-        <div class="support-extra">
-            <div class="extra-text">
-                <strong>⏱️ 平均响应</strong> 15分钟内 · 绿色通道优先
-            </div>
-            <div class="extra-contact">
-                <span>📧 support@156blog.net</span>
-                <span>🟢 工作日 9:00 – 22:00</span>
+            <!-- 入口 2：QQ群 -->
+            <div class="entry-card">
+                <div class="card-icon">🐧</div>
+                <h2 class="card-title">QQ群交流</h2>
+                <p class="card-desc">加入156博客官方QQ群，实时获取帮助与动态。</p>
+                <a href="https://qm.qq.com/q/1JYuSH2ahS" class="entry-btn" target="_blank" rel="noopener">
+                    加入QQ群 →
+                </a>
             </div>
         </div>
 
@@ -350,10 +252,8 @@
             <div class="footer-links">
                 <a href="#">隐私政策</a>
                 <a href="#">服务条款</a>
-                <a href="#">绿色倡议</a>
             </div>
         </footer>
     </div>
-    <!-- 内联样式已全部包含在head中，无外部依赖；所有颜色均为绿色系，简约清晰 -->
 </body>
 </html>
