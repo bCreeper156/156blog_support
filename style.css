@@ -665,3 +665,89 @@ html.dark-mode .submit-box .input-field label.active { color: #90caf9; }
 .site-blog-item {
   max-width: 100%;
 }
+/* ===== 移动端汉堡菜单 ===== */
+.hamburger-btn {
+  display: none;
+  position: fixed;
+  top: 14px;
+  left: 12px;
+  z-index: 1100;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  -webkit-tap-highlight-color: transparent;
+}
+.hamburger-btn .material-icons { font-size: 28px; margin: 0; }
+.hamburger-btn:active { background: rgba(255,255,255,0.15); }
+
+/* 遮罩层 */
+.nav-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  top: 64px;
+  z-index: 998;
+  background: rgba(0,0,0,0.45);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+.nav-overlay.is-visible { display: block; opacity: 1; }
+
+/* 侧滑菜单 */
+nav .right {
+  transition: transform 0.28s ease;
+}
+@media (max-width: 768px) {
+  .hamburger-btn { display: flex; }
+
+  /* 品牌名左移，避免与汉堡重叠 */
+  nav .brand-logo { left: 60px !important; transform: none !important; }
+
+  /* 将右侧导航变为侧滑抽屉 */
+  nav .right {
+    position: fixed;
+    top: 64px;
+    right: 0;
+    bottom: 0;
+    width: 240px;
+    max-width: 78vw;
+    margin: 0 !important;
+    padding: 8px 0;
+    background: #1565c0;
+    box-shadow: -2px 0 8px rgba(0,0,0,0.25);
+    overflow-y: auto;
+    z-index: 999;
+    transform: translateX(105%);
+  }
+  nav .right.is-open { transform: translateX(0); }
+
+  /* 侧滑内菜单项改为纵向排列 */
+  nav .right li {
+    float: none !important;
+    display: block !important;
+    margin: 0 !important;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  nav .right li:last-child { border-bottom: none; }
+  nav .right a {
+    display: flex;
+    align-items: center;
+    height: 52px;
+    padding: 0 20px !important;
+    font-size: 1rem !important;
+    line-height: 52px;
+  }
+  nav .right a .material-icons { margin-right: 12px; }
+  nav .right a:active { background: rgba(255,255,255,0.12); }
+}
+
+/* 暗黑模式下侧滑菜单配色 */
+html.dark-mode nav .right { background: #1e1e1e; }
+html.dark-mode nav .right li { border-bottom-color: rgba(255,255,255,0.08); }
