@@ -132,8 +132,29 @@ nav .right a { font-size: 0.95rem; }
   display: flex;
   align-items: center;
   justify-content: center;
+  overflow: hidden;
+  position: relative;
 }
 .blog-avatar .material-icons { font-size: 22px; }
+.blog-avatar-fallback {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #3a5f4b;
+  color: #fff;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+.blog-avatar img {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
 .blog-meta { flex: 1; min-width: 0; }
 .blog-name {
   display: block;
@@ -151,6 +172,14 @@ nav .right a { font-size: 0.95rem; }
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+.blog-tags {
+  flex: 0 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 4px;
+  max-width: 40%;
 }
 .blog-cat {
   flex: 0 0 auto;
@@ -218,7 +247,15 @@ nav .right a { font-size: 0.95rem; }
   font-size: 0.9rem;
 }
 .card-action a .material-icons { font-size: 14px; vertical-align: middle; }
-.card-action .chip { float: right; }
+.card-action .post-tags {
+  float: right;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 4px;
+  max-width: 60%;
+}
+.card-action .chip { float: none; }
 
 /* 卡片内分类标签 */
 .chip {

@@ -16,11 +16,11 @@
 
   <nav>
     <div class="nav-wrapper">
-      <a href="/index.html" class="brand-logo center">
+      <a href="/blog_world.html" class="brand-logo center">
         <i class="material-icons">rss_feed</i>添加收录
       </a>
       <ul id="nav-mobile" class="right">
-        <li><a href="/index.html" class="waves-effect waves-light">返回聚合</a></li>
+        <li><a href="/blog_world.html" class="waves-effect waves-light">返回聚合</a></li>
         <li><a href="#" id="darkModeToggle" class="waves-effect waves-light" title="切换暗黑模式"><i class="material-icons">brightness_4</i></a></li>
       </ul>
     </div>
@@ -28,47 +28,9 @@
 
   <main class="shuttle-box submit-box">
     <h4>添加收录</h4>
-    <p class="submit-note">填写后表单会按「提交博客」模板跳转到 GitHub，并预填好 Issue 内容；你只需在 GitHub 上点击「Submit new issue」即可完成。</p>
-
-    <form id="submitForm" action="https://github.com/bCreeper156/156blog_support/issues/new" method="get" target="_blank">
-      <input type="hidden" name="template" value="submit-blog.yml">
-      <input type="hidden" name="title" id="issueTitle">
-      <input type="hidden" name="body" id="issueBody">
-
-      <div class="input-field">
-        <input id="blogName" name="blogName" type="text" required>
-        <label for="blogName">博客名称</label>
-      </div>
-      <div class="input-field">
-        <input id="blogUrl" name="blogUrl" type="url" required>
-        <label for="blogUrl">博客地址</label>
-      </div>
-      <div class="input-field">
-        <input id="blogFeed" name="blogFeed" type="url">
-        <label for="blogFeed">RSS 地址（可选）</label>
-      </div>
-      <div class="input-field">
-        <select id="blogCategory" name="blogCategory">
-          <option value="技术">技术</option>
-          <option value="效率">效率</option>
-          <option value="开源">开源</option>
-          <option value="其他">其他</option>
-        </select>
-        <label for="blogCategory">分类</label>
-      </div>
-      <div class="input-field">
-        <textarea id="blogDesc" name="blogDesc" class="materialize-textarea"></textarea>
-        <label for="blogDesc">博客简介</label>
-      </div>
-      <div class="input-field">
-        <input id="contact" name="contact" type="text">
-        <label for="contact">联系方式（可选）</label>
-      </div>
+    
 
       <div class="submit-actions">
-        <button class="btn waves-effect waves-light" type="submit">
-          <i class="material-icons left">send</i>提交到 GitHub
-        </button>
         <a href="https://github.com/bCreeper156/156blog_support/issues/new?template=submit-blog.yml" class="btn-flat waves-effect" target="_blank" rel="noopener">直接前往投稿模板</a>
       </div>
     </form>

@@ -1,13 +1,22 @@
 // ========== 博客源配置 ==========
+// avatar：可选外链头像地址，留空显示默认文字头像
+// 标签：category 可写字符串或数组，也可用 tags: ['技术', '开源'] 添加多个标签
 const SOURCES = [
-  { name: '羊角快车blog', url: 'https://jiaoblog.dpdns.org/rss.xml', home: 'https://jiaoblog.dpdns.org/', category: '技术', desc: '把有用的东西，合成你需要的模样' },
-  { name: 'YuJing的记忆终端', url: 'https://yujingblog.top/rss.xml', home: 'https://yujingblog.top/', category: '人文', desc: '记录一些无用的日常，和有光的时刻' },
-  { name: '咸鱼小窝', url: 'https://blog.fishqaq.com/rss.xml', home: 'https://blog.fishqaq.com/', category: '技术', desc: 'Think Different' }
+  { name: '羊角快车blog', url: 'https://jiaoblog.dpdns.org/rss.xml', home: 'https://jiaoblog.dpdns.org/', category: '技术', desc: '把有用的东西，合成你需要的模样', avatar: 'https://yangjiao.dpdns.org/images/avatar2.png' },
+  { name: 'YuJing的记忆终端', url: 'https://yujingblog.top/rss.xml', home: 'https://yujingblog.top/', category: ['技术','人文'], desc: '记录一些无用的日常，和有光的时刻', avatar: 'https://yujingblog.top/assets/home/avatar.webp' },
+  { name: '咸鱼小窝', url: 'https://blog.fishqaq.com/rss.xml', home: 'https://blog.fishqaq.com/', category: '技术', desc: 'Think Different', avatar: 'https://blog.fishqaq.com/images/avatar.webp' }
 ];
 
 
 let allPosts = [];
 let activeCategory = '全部';
+
+// 统一读取标签：兼容 category 字符串/数组，也支持 tags 数组
+function tagsOf(item) {
+  const raw = Array.isArray(item.tags) ? item.tags : item.category;
+  if (Array.isArray(raw)) return raw.filter(Boolean);
+  return raw ? [raw] : [];
+}
 
 // ========== 初始化 ==========
 document.addEventListener('DOMContentLoaded', () => {
@@ -33,7 +42,7 @@ async function loadAllFeeds() {
   document.getElementById('blogGrid').innerHTML = '';
 
   const promises = SOURCES.map(source =>
-    fetchFeed(source.url, source.name, source.category)
+    fetchFeed(source.url, source.name, tagsOf(source))
       .catch(err => {
         console.warn(`加载失败: ${source.name}`, err);
         return [];
@@ -48,7 +57,7 @@ async function loadAllFeeds() {
 }
 
 // ========== 抓取单个 RSS ==========
-async function fetchFeed(rssUrl, sourceName, category) {
+async function fetchFeed(rssUrl, sourceName, tags) {
   const apiUrl = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(rssUrl)}`;
   const res = await fetch(apiUrl);
   const data = await res.json();
@@ -61,7 +70,7 @@ async function fetchFeed(rssUrl, sourceName, category) {
     description: stripHtml(item.description || item.content || '').slice(0, 150) + '...',
     date: item.pubDate || '',
     author: item.author || sourceName,
-    category: category,
+    category: tags,
     thumbnail: item.thumbnail || extractImage(item.description || item.content || '')
   }));
 }
@@ -88,7 +97,7 @@ function renderPosts(posts, animate = true) {
       </div>
       <div class="card-action">
         <a href="${post.link}" target="_blank">阅读全文 <i class="material-icons">arrow_forward</i></a>
-        <span class="chip">${post.category}</span>
+        <span class="post-tags">${tagsOf(post).map(t => `<span class="chip">${escapeHtml(t)}</span>`).join('')}</span>
       </div>
     </div>
   `).join('');
@@ -96,6 +105,11 @@ function renderPosts(posts, animate = true) {
   grid.querySelectorAll('.card-thumb img').forEach(img => {
     img.addEventListener('error', () => img.parentElement.classList.add('hidden'));
   });
+}
+
+// ========== 默认头像文字 ==========
+function avatarLetter(name) {
+  return String(name || '').trim().charAt(0) || '博';
 }
 
 // ========== 已收录博客 ==========
@@ -110,21 +124,32 @@ function renderBlogList(blogs = SOURCES) {
   }
   empty.classList.remove('is-visible');
 
-  list.innerHTML = blogs.map((b, i) =>
-    `<a href="${b.home}" class="site-blog-item m2-fade-up m2-stagger-${(i % 8) + 1} waves-effect" target="_blank" rel="noopener">
-      <span class="blog-avatar"><i class="material-icons">blog</i></span>
+  list.innerHTML = blogs.map((b, i) => {
+    const letter = escapeHtml(avatarLetter(b.name));
+    const avatar = `<span class="blog-avatar-fallback">${letter}</span>` +
+      (b.avatar
+        ? `<img class="blog-avatar-img" src="${escapeHtml(b.avatar)}" alt="" referrerpolicy="no-referrer">`
+        : '');
+    return `<a href="${escapeHtml(b.home)}" class="site-blog-item m2-fade-up m2-stagger-${(i % 8) + 1} waves-effect" target="_blank" rel="noopener">
+      <span class="blog-avatar">${avatar}</span>
       <span class="blog-meta">
-        <span class="blog-name">${b.name}</span>
-        <span class="blog-desc">${b.desc}</span>
+        <span class="blog-name">${escapeHtml(b.name)}</span>
+        <span class="blog-desc">${escapeHtml(b.desc)}</span>
       </span>
-      <span class="blog-cat">${b.category}</span>
-    </a>`
-  ).join('');
+      <span class="blog-tags">${tagsOf(b).map(t => `<span class="blog-cat">${escapeHtml(t)}</span>`).join('')}</span>
+    </a>`;
+  }).join('');
+
+  list.querySelectorAll('.blog-avatar-img').forEach(img => {
+    img.addEventListener('error', () => {
+      img.style.display = 'none';
+    }, { once: true });
+  });
 }
 
 // ========== 分类标签 ==========
 function initChips() {
-  const categories = ['全部', ...new Set(SOURCES.map(s => s.category))];
+  const categories = ['全部', ...new Set(SOURCES.flatMap(tagsOf))];
   const container = document.getElementById('categoryChips');
   container.innerHTML = categories.map((c, i) =>
     `<span class="chip m2-fade-up m2-stagger-${(i % 8) + 1} waves-effect ${c === '全部' ? 'active' : ''}" data-category="${c}">${c}</span>`
@@ -144,7 +169,7 @@ function filterPosts() {
   const keyword = document.getElementById('searchInput').value.toLowerCase();
 
   const filteredBlogs = SOURCES.filter(b =>
-    (activeCategory === '全部' || b.category === activeCategory) &&
+    (activeCategory === '全部' || tagsOf(b).includes(activeCategory)) &&
     (!keyword || b.name.toLowerCase().includes(keyword))
   );
   renderBlogList(filteredBlogs);
@@ -152,7 +177,7 @@ function filterPosts() {
   let filtered = allPosts;
 
   if (activeCategory !== '全部') {
-    filtered = filtered.filter(p => p.category === activeCategory);
+    filtered = filtered.filter(p => tagsOf(p).includes(activeCategory));
   }
   if (keyword) {
     filtered = filtered.filter(p =>

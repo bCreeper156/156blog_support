@@ -181,6 +181,11 @@ html.blog-world-embed .blog-empty {
   color: var(--md-sys-color-on-surface-variant) !important;
 }
 
+/* 嵌入模式下不显示页脚 */
+html.blog-world-embed .site-footer {
+  display: none !important;
+}
+
 /* M3 文章卡片 */
 html.blog-world-embed .blog-grid .card {
   background: var(--md-sys-color-surface-container-low) !important;
