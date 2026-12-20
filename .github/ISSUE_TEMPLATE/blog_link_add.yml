@@ -32,7 +32,7 @@ body:
     attributes:
       label: 自查确认（须全部勾选）
       options:
-        - label: 我已在贵站友链页添加本站（https://156blog.pages.dev），且页面可公开访问
+        - label: 我已在贵站友链页添加本站( https://156blog.pages.dev )，且页面可公开访问
           required: true
         - label: 我的站点文章数 > 10 篇，运营时间 > 3 个月
           required: true
