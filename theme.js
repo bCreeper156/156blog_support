@@ -1,4 +1,7 @@
 (function () {
+  // 嵌入模式下主题由父页面控制；校验失败时不再执行主题逻辑
+  if (window.__BLOG_WORLD_EMBED__ || window.__BLOG_WORLD_REJECTED__) return;
+
   const STORAGE_KEY = 'blogjuhe-theme';
   const DARK = 'dark';
   const LIGHT = 'light';

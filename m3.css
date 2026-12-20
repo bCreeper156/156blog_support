@@ -1,0 +1,331 @@
+/* ========== Material 3 · 沉稳深绿色调（仅嵌入模式启用） ========== */
+:root {
+  --md-sys-color-primary: #3a5f4b;
+  --md-sys-color-on-primary: #ffffff;
+  --md-sys-color-primary-container: #c8ddcb;
+  --md-sys-color-on-primary-container: #1b3427;
+  --md-sys-color-secondary: #536557;
+  --md-sys-color-secondary-container: #d8e2d8;
+  --md-sys-color-on-secondary-container: #253329;
+  --md-sys-color-tertiary: #5b6660;
+  --md-sys-color-surface: #f6f8f4;
+  --md-sys-color-surface-container-lowest: #ffffff;
+  --md-sys-color-surface-container-low: #f0f4ee;
+  --md-sys-color-surface-container: #e9efe8;
+  --md-sys-color-surface-container-high: #e1e8e0;
+  --md-sys-color-surface-container-highest: #d8e0d7;
+  --md-sys-color-on-surface: #1b2620;
+  --md-sys-color-on-surface-variant: #46564c;
+  --md-sys-color-outline: #718377;
+  --md-sys-color-outline-variant: #c3d0c5;
+  --md-sys-color-inverse-surface: #2a3a30;
+  --md-sys-color-inverse-on-surface: #edf3ec;
+  --md-sys-color-error: #8c3a32;
+  --md-sys-color-error-container: #f3dad6;
+  --md-sys-color-on-error-container: #4a1a16;
+
+  --md-sys-shape-small: 8px;
+  --md-sys-shape-medium: 12px;
+  --md-sys-shape-large: 16px;
+  --md-sys-shape-extra-large: 28px;
+
+  --md-sys-elevation-1: 0 1px 2px rgba(20, 40, 30, .14), 0 1px 3px 1px rgba(20, 40, 30, .07);
+  --md-sys-elevation-2: 0 2px 6px 2px rgba(20, 40, 30, .10), 0 1px 2px rgba(20, 40, 30, .14);
+  --md-sys-ease: cubic-bezier(.2, 0, 0, 1);
+}
+
+html.dark-mode {
+  --md-sys-color-primary: #a9c7b3;
+  --md-sys-color-on-primary: #173226;
+  --md-sys-color-primary-container: #335444;
+  --md-sys-color-on-primary-container: #c8ddcb;
+  --md-sys-color-secondary: #a9b8ac;
+  --md-sys-color-secondary-container: #3d4e42;
+  --md-sys-color-on-secondary-container: #d8e2d8;
+  --md-sys-color-tertiary: #aeb8b2;
+  --md-sys-color-surface: #141a16;
+  --md-sys-color-surface-container-lowest: #0f1410;
+  --md-sys-color-surface-container-low: #1c241e;
+  --md-sys-color-surface-container: #222c25;
+  --md-sys-color-surface-container-high: #2b362e;
+  --md-sys-color-surface-container-highest: #354137;
+  --md-sys-color-on-surface: #dce6dc;
+  --md-sys-color-on-surface-variant: #b0c0b3;
+  --md-sys-color-outline: #7f9183;
+  --md-sys-color-outline-variant: #46564c;
+  --md-sys-color-inverse-surface: #dce6dc;
+  --md-sys-color-inverse-on-surface: #2a3a30;
+  --md-sys-color-error: #d89b94;
+  --md-sys-color-error-container: #5e2a25;
+  --md-sys-color-on-error-container: #f3dad6;
+}
+
+html.blog-world-embed {
+  color-scheme: light;
+}
+html.blog-world-embed.dark-mode {
+  color-scheme: dark;
+}
+
+/* ========== 以下仅在嵌入模式生效，普通访问保持 M2 ========== */
+html.blog-world-embed nav,
+html.blog-world-embed .hamburger-btn,
+html.blog-world-embed .nav-overlay {
+  display: none !important;
+}
+
+html.blog-world-embed body {
+  background: var(--md-sys-color-surface) !important;
+  color: var(--md-sys-color-on-surface);
+  padding-top: 16px !important;
+  font-family: 'Roboto', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  transition: background-color .25s var(--md-sys-ease), color .25s var(--md-sys-ease);
+}
+
+/* M3 搜索栏 */
+html.blog-world-embed .search-container {
+  background: var(--md-sys-color-surface-container-high) !important;
+  border-radius: var(--md-sys-shape-extra-large) !important;
+  padding: 8px 20px !important;
+  margin: 12px auto 8px !important;
+  max-width: 760px;
+  box-shadow: none !important;
+  transition: background-color .25s var(--md-sys-ease);
+}
+html.blog-world-embed .search-container .input-field input {
+  color: var(--md-sys-color-on-surface) !important;
+  font-size: 1rem !important;
+  background: transparent !important;
+}
+html.blog-world-embed .search-container .input-field input::placeholder {
+  color: var(--md-sys-color-on-surface-variant);
+  opacity: .85;
+}
+html.blog-world-embed .search-prefix,
+html.blog-world-embed .search-container .input-field .prefix {
+  color: var(--md-sys-color-on-surface-variant) !important;
+}
+
+/* M3 标题与分区 */
+html.blog-world-embed .section-title {
+  color: var(--md-sys-color-on-surface) !important;
+  font-weight: 500;
+  letter-spacing: .01em;
+}
+html.blog-world-embed .section-title .material-icons {
+  color: var(--md-sys-color-primary) !important;
+}
+html.blog-world-embed .blogs-section,
+html.blog-world-embed .category-bar,
+html.blog-world-embed .articles-heading {
+  max-width: 1400px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* M3 筛选 chips */
+html.blog-world-embed #categoryChips .chip {
+  background: var(--md-sys-color-surface-container-low) !important;
+  color: var(--md-sys-color-on-surface-variant) !important;
+  border: 1px solid var(--md-sys-color-outline-variant) !important;
+  border-radius: var(--md-sys-shape-small) !important;
+  height: 34px !important;
+  line-height: 32px !important;
+  font-size: .92rem !important;
+  font-weight: 500;
+  padding: 0 14px !important;
+  box-shadow: none !important;
+  transition: background-color .2s var(--md-sys-ease), color .2s var(--md-sys-ease), border-color .2s var(--md-sys-ease);
+}
+html.blog-world-embed #categoryChips .chip:hover {
+  background: var(--md-sys-color-surface-container-high) !important;
+}
+html.blog-world-embed #categoryChips .chip.active,
+html.blog-world-embed #categoryChips .chip.active:hover {
+  background: var(--md-sys-color-secondary-container) !important;
+  color: var(--md-sys-color-on-secondary-container) !important;
+  border-color: transparent !important;
+}
+
+/* M3 已收录博客列表 */
+html.blog-world-embed .site-blog-item {
+  background: var(--md-sys-color-surface-container-low) !important;
+  color: var(--md-sys-color-on-surface) !important;
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-sys-shape-medium) !important;
+  box-shadow: none !important;
+  transition: background-color .2s var(--md-sys-ease), box-shadow .2s var(--md-sys-ease), transform .2s var(--md-sys-ease);
+}
+html.blog-world-embed .site-blog-item:hover {
+  background: var(--md-sys-color-surface-container) !important;
+  box-shadow: var(--md-sys-elevation-1) !important;
+}
+html.blog-world-embed .site-blog-item::before {
+  background: var(--md-sys-color-primary);
+}
+html.blog-world-embed .blog-avatar {
+  background: var(--md-sys-color-primary-container) !important;
+  color: var(--md-sys-color-on-primary-container) !important;
+  border-radius: var(--md-sys-shape-medium);
+}
+html.blog-world-embed .blog-desc {
+  color: var(--md-sys-color-on-surface-variant) !important;
+}
+html.blog-world-embed .blog-cat {
+  background: var(--md-sys-color-secondary-container) !important;
+  color: var(--md-sys-color-on-secondary-container) !important;
+  border-radius: var(--md-sys-shape-small);
+  font-weight: 500;
+}
+html.blog-world-embed .blog-empty {
+  color: var(--md-sys-color-on-surface-variant) !important;
+}
+
+/* M3 文章卡片 */
+html.blog-world-embed .blog-grid .card {
+  background: var(--md-sys-color-surface-container-low) !important;
+  border-radius: var(--md-sys-shape-large) !important;
+  box-shadow: var(--md-sys-elevation-1) !important;
+  border: 1px solid var(--md-sys-color-outline-variant);
+}
+html.blog-world-embed .blog-grid .card:hover {
+  box-shadow: var(--md-sys-elevation-2) !important;
+}
+html.blog-world-embed .card .card-content {
+  padding: 20px !important;
+}
+html.blog-world-embed .card .card-title {
+  color: var(--md-sys-color-on-surface) !important;
+  font-size: 1.12rem !important;
+  font-weight: 500 !important;
+  line-height: 1.4 !important;
+  margin-bottom: 6px !important;
+}
+html.blog-world-embed .card .card-subtitle,
+html.blog-world-embed .card .card-description {
+  color: var(--md-sys-color-on-surface-variant) !important;
+}
+html.blog-world-embed .card .card-action {
+  padding: 12px 20px !important;
+  border-top: 1px solid var(--md-sys-color-outline-variant) !important;
+}
+html.blog-world-embed .card .card-action a {
+  color: var(--md-sys-color-primary) !important;
+  font-weight: 500;
+  text-transform: none !important;
+}
+html.blog-world-embed .card-thumb {
+  background: var(--md-sys-color-surface-container-highest);
+}
+
+/* M3 标签 */
+html.blog-world-embed .chip {
+  background: var(--md-sys-color-primary-container) !important;
+  color: var(--md-sys-color-on-primary-container) !important;
+  font-size: .72rem !important;
+  font-weight: 500;
+  height: 26px !important;
+  line-height: 26px !important;
+  border-radius: var(--md-sys-shape-small) !important;
+}
+
+/* M3 加载态 / 空状态 / 页脚 */
+html.blog-world-embed .loader-text,
+html.blog-world-embed .empty-state,
+html.blog-world-embed .site-footer {
+  color: var(--md-sys-color-on-surface-variant) !important;
+}
+html.blog-world-embed .site-footer a {
+  color: var(--md-sys-color-primary) !important;
+  font-weight: 500;
+}
+html.blog-world-embed .spinner-layer .circle {
+  border-color: var(--md-sys-color-primary) !important;
+}
+
+html.blog-world-embed .card,
+html.blog-world-embed .site-blog-item,
+html.blog-world-embed .chip,
+html.blog-world-embed .blog-avatar,
+html.blog-world-embed .blog-cat,
+html.blog-world-embed .card .card-action,
+html.blog-world-embed .search-container {
+  transition: background-color .25s var(--md-sys-ease),
+              color .25s var(--md-sys-ease),
+              border-color .25s var(--md-sys-ease),
+              box-shadow .25s var(--md-sys-ease);
+}
+
+/* 暗色 M3：覆盖 style.css 中 M2 暗色规则 */
+html.blog-world-embed.dark-mode .blog-grid .card {
+  background: var(--md-sys-color-surface-container-low) !important;
+}
+html.blog-world-embed.dark-mode .chip,
+html.blog-world-embed.dark-mode .card-action .chip {
+  background: var(--md-sys-color-primary-container) !important;
+  color: var(--md-sys-color-on-primary-container) !important;
+  box-shadow: none !important;
+}
+html.blog-world-embed.dark-mode .card .card-action {
+  border-top-color: var(--md-sys-color-outline-variant) !important;
+}
+html.blog-world-embed.dark-mode #categoryChips .chip:hover {
+  background: var(--md-sys-color-surface-container-high) !important;
+  color: var(--md-sys-color-on-surface-variant) !important;
+}
+html.blog-world-embed.dark-mode #categoryChips .chip.active,
+html.blog-world-embed.dark-mode #categoryChips .chip.active:hover {
+  background: var(--md-sys-color-secondary-container) !important;
+  color: var(--md-sys-color-on-secondary-container) !important;
+}
+
+@media (max-width: 600px) {
+  html.blog-world-embed body { padding-top: 12px !important; }
+  html.blog-world-embed .search-container { margin: 8px 8px 8px !important; }
+}
+
+/* ========== 嵌入请求被拒绝时的提示（与页面风格无关） ========== */
+#embedReject {
+  display: none;
+}
+html.embed-rejected #embedReject {
+  display: flex !important;
+  position: fixed;
+  inset: 0;
+  z-index: 2147483647;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: var(--md-sys-color-surface);
+  color: var(--md-sys-color-on-surface);
+}
+html.embed-rejected body > *:not(#embedReject) {
+  display: none !important;
+}
+html.embed-rejected body {
+  overflow: hidden;
+}
+.embed-reject__card {
+  width: 100%;
+  max-width: 460px;
+  padding: 32px 28px;
+  text-align: center;
+  border-radius: var(--md-sys-shape-extra-large);
+  background: var(--md-sys-color-error-container);
+  color: var(--md-sys-color-on-error-container);
+  box-shadow: var(--md-sys-elevation-2);
+}
+.embed-reject__card .material-icons {
+  font-size: 48px;
+  margin-bottom: 12px;
+}
+.embed-reject__card h2 {
+  margin: 0 0 12px;
+  font-size: 1.5rem;
+  font-weight: 500;
+}
+.embed-reject__card p {
+  margin: 0;
+  font-size: .95rem;
+  line-height: 1.6;
+}

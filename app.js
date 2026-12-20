@@ -11,6 +11,7 @@ let activeCategory = '全部';
 
 // ========== 初始化 ==========
 document.addEventListener('DOMContentLoaded', () => {
+  if (window.__BLOG_WORLD_REJECTED__) return;
   renderBlogList();
   initChips();
   bindEvents();
