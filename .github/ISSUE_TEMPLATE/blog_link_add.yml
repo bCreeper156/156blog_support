@@ -86,8 +86,10 @@ body:
   - type: input
     id: site-rss
     attributes:
-      label: RSS 订阅链接（选填）
+      label: RSS 订阅链接
       placeholder: https://example.com/atom.xml
+    validations:
+      required: true
 
   - type: input
     id: backlink
