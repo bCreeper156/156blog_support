@@ -66,6 +66,15 @@ body:
       required: true
 
   - type: input
+    id: site-type
+    attributes:
+      label: 博客类别
+      description: 可写多个类别，用逗号逗号隔开
+      placeholder: 例如：技术,人文
+    validations:
+      required: true
+
+  - type: input
     id: site-avatar
     attributes:
       label: 博客图标在线链接

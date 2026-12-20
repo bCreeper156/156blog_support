@@ -15,9 +15,9 @@
   to { opacity: 1; transform: translateY(0); }
 }
 
-@keyframes m2-slide-down {
-  from { opacity: 0; transform: translateY(-100%); }
-  to { opacity: 1; transform: translateY(0); }
+@keyframes m2-nav-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
 @keyframes m2-scale-in {
@@ -45,7 +45,7 @@
 
 /* ========== 页面级入场 ========== */
 nav {
-  animation: m2-slide-down var(--m2-dur-medium) var(--m2-ease-decelerate) both;
+  animation: m2-nav-in var(--m2-dur-medium) var(--m2-ease-decelerate) both;
 }
 
 .search-container {
