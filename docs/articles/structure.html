@@ -1,0 +1,34 @@
+<h1>文档结构与嵌套目录</h1>
+<p>文档站由三个部分组成：<strong>导航配置</strong>、<strong>文章片段</strong>与<strong>页面外壳</strong>。内容与结构分离，因此新增文章不会影响站点布局。</p>
+<h2>目录结构</h2>
+<pre><code class="language-text">docs/
+├── index.html            页面外壳
+├── assets/
+│   ├── docs.css          站点与文章样式
+│   └── docs.js           路由、搜索与渲染
+├── data/
+│   └── nav.js            可嵌套的导航配置
+└── articles/
+    ├── _template.html    文章模板
+    └── *.html            文章片段
+</code></pre>
+<h2>嵌套规则</h2>
+<p>导航中的每一个节点都可以拥有 <code>children</code> 数组，层数没有限制：</p>
+<pre><code class="language-js">{
+  title: '内容写作',
+  children: [
+    { title: 'Markdown 转 HTML 示例', id: 'markdown-demo' },
+    {
+      title: '写作指南',
+      children: [
+        { title: '文档结构与嵌套目录', id: 'structure' }
+      ]
+    }
+  ]
+}
+</code></pre>
+<blockquote>
+<p>只有带 <code>id</code> 的节点才是可点击的文章；带 <code>children</code> 的节点作为可展开的分组。</p>
+</blockquote>
+<h2>访问地址</h2>
+<p>文章通过地址栏的哈希定位，例如 <code>#/structure</code>。分享该地址即可直接打开对应文章。</p>

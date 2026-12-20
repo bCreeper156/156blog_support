@@ -1,0 +1,22 @@
+<h1>快速创建文档</h1>
+<p>新增一篇文章只需要 <strong>两步</strong>：写一个 HTML 片段，然后在导航配置中登记它。</p>
+<h2>第一步：新建文章</h2>
+<p>复制模板 <code>docs/articles/_template.html</code>，重命名为你的文章 id，例如 <code>notes.html</code>。正文直接填写规定格式的 HTML：</p>
+<pre><code class="language-html">&lt;h1&gt;文章标题&lt;/h1&gt;
+&lt;p&gt;段落内容，可以包含 &lt;strong&gt;加粗&lt;/strong&gt;、&lt;em&gt;斜体&lt;/em&gt; 与 &lt;code&gt;行内代码&lt;/code&gt;。&lt;/p&gt;
+&lt;h2&gt;小节标题&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;列表项&lt;/li&gt;
+&lt;/ul&gt;
+</code></pre>
+<h2>第二步：登记目录</h2>
+<p>打开 <code>docs/data/nav.js</code>，在合适的位置添加一个节点。需要嵌套时，把它放进父节点的 <code>children</code> 数组：</p>
+<pre><code class="language-js">{ title: '我的文章', id: 'notes' }
+</code></pre>
+<h2>检查清单</h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" disabled checked> 文章文件保存在 <code>docs/articles/</code> 目录</li>
+<li class="task-list-item"><input type="checkbox" disabled checked> 文件 id 与导航中的 <code>id</code> 一致</li>
+<li class="task-list-item"><input type="checkbox" disabled> 使用规定的 HTML 标签格式</li>
+</ul>
+<p>保存后刷新页面即可在左侧看到新文章。</p>
