@@ -378,6 +378,10 @@ nav .right a { font-size: 0.95rem; }
 
 /* 暗黑模式 */
 html.dark-mode body { background: #121212; }
+html.dark-mode nav {
+  background: #1e1e1e !important;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, .5);
+}
 html.dark-mode .card { background: #1e1e1e !important; }
 html.dark-mode .card .card-title { color: #fff; }
 html.dark-mode .card .card-description { color: #b0b0b0; }

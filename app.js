@@ -2,7 +2,7 @@
 // avatar：可选外链头像地址，留空显示默认文字头像
 // 标签：category 可写字符串或数组，也可用 tags: ['技术', '开源'] 添加多个标签
 const SOURCES = [
-  { name: '羊角快车blog', url: 'https://jiaoblog.dpdns.org/rss.xml', home: 'https://jiaoblog.dpdns.org/', category: '技术', desc: '把有用的东西，合成你需要的模样', avatar: 'https://yangjiao.dpdns.org/images/avatar2.png' },
+//  { name: '羊角快车blog', url: 'https://jiaoblog.dpdns.org/rss.xml', home: 'https://jiaoblog.dpdns.org/', category: '技术', desc: '把有用的东西，合成你需要的模样', avatar: 'https://yangjiao.dpdns.org/images/avatar2.png' },
   { name: 'YuJing的记忆终端', url: 'https://yujingblog.top/rss.xml', home: 'https://yujingblog.top/', category: ['技术','人文'], desc: '记录一些无用的日常，和有光的时刻', avatar: 'https://yujingblog.top/assets/home/avatar.webp' },
   { name: '咸鱼小窝', url: 'https://blog.fishqaq.com/rss.xml', home: 'https://blog.fishqaq.com/', category: '技术', desc: 'Think Different', avatar: 'https://blog.fishqaq.com/images/avatar.webp' }
 ];
