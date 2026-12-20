@@ -4,7 +4,7 @@
 const SOURCES = [
 //  { name: '羊角快车blog', url: 'https://jiaoblog.dpdns.org/rss.xml', home: 'https://jiaoblog.dpdns.org/', category: '技术', desc: '把有用的东西，合成你需要的模样', avatar: 'https://yangjiao.dpdns.org/images/avatar2.png' },
   { name: 'YuJing的记忆终端', url: 'https://yujingblog.top/rss.xml', home: 'https://yujingblog.top/', category: ['技术','人文'], desc: '记录一些无用的日常，和有光的时刻', avatar: 'https://yujingblog.top/assets/home/avatar.webp' },
-  { name: '咸鱼小窝', url: 'https://blog.fishqaq.com/rss.xml', home: 'https://blog.fishqaq.com/', category: '技术', desc: 'Think Different', avatar: 'https://blog.fishqaq.com/images/avatar.webp' }，
+  { name: '咸鱼小窝', url: 'https://blog.fishqaq.com/rss.xml', home: 'https://blog.fishqaq.com/', category: '技术', desc: 'Think Different', avatar: 'https://blog.fishqaq.com/images/avatar.webp' },
   { name: '720 科技的博客', url: 'https://720info.top/atom.xml', home: 'https://720info.top/', category: '技术', desc: '用代码解决问题，用文字收藏平凡日子', avatar: 'https://s41.ax1x.com/2026/08/03/pm5dNl9.jpg' }
 ];
 
@@ -34,6 +34,42 @@ function bindEvents() {
   document.getElementById('categoryChips').addEventListener('click', e => {
     const chip = e.target.closest('.chip');
     if (chip) filterByCategory(chip.dataset.category);
+  });
+
+  bindMobileNav();
+}
+
+// ========== 移动端汉堡菜单 ==========
+function bindMobileNav() {
+  const button = document.getElementById('hamburgerBtn');
+  const menu = document.getElementById('nav-mobile');
+  const overlay = document.getElementById('navOverlay');
+  const icon = button.querySelector('.material-icons');
+
+  const setOpen = open => {
+    menu.classList.toggle('is-open', open);
+    overlay.classList.toggle('is-visible', open);
+    button.setAttribute('aria-expanded', String(open));
+    button.setAttribute('aria-label', open ? '关闭菜单' : '打开菜单');
+    if (icon) icon.textContent = open ? 'close' : 'menu';
+  };
+
+  button.addEventListener('click', () => {
+    setOpen(!menu.classList.contains('is-open'));
+  });
+
+  overlay.addEventListener('click', () => setOpen(false));
+
+  menu.addEventListener('click', e => {
+    if (e.target.closest('a')) setOpen(false);
+  });
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') setOpen(false);
+  });
+
+  window.addEventListener('resize', () => {
+    if (window.innerWidth > 768) setOpen(false);
   });
 }
 
