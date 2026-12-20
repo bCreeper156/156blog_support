@@ -34,6 +34,7 @@
   var ackTimer = null;
   var themeTimer = null;
   var themeObserver = null;
+  var themeRafId = null;
   var mqHandler = null;
 
   function postToParent(message) {
@@ -75,6 +76,8 @@
     window.__BLOG_WORLD_EMBED__ = false;
     if (ackTimer) clearTimeout(ackTimer);
     if (themeTimer) { clearInterval(themeTimer); themeTimer = null; }
+    if (themeRafId && window.cancelAnimationFrame) window.cancelAnimationFrame(themeRafId);
+    themeRafId = null;
     if (themeObserver) { themeObserver.disconnect(); themeObserver = null; }
     document.documentElement.classList.remove('blog-world-embed');
     document.documentElement.classList.add('embed-rejected');
@@ -153,14 +156,34 @@
     } catch (e) { /* 跨域时无法监听父页面 DOM */ }
   }
 
+  function fastProbe() {
+    if (rejected || !verified) { themeRafId = null; return; }
+    probeParentDom();
+    if (window.requestAnimationFrame) {
+      themeRafId = window.requestAnimationFrame(fastProbe);
+    } else {
+      themeRafId = null;
+    }
+  }
+
+  function syncNow() {
+    if (rejected || (!verified && !isEmbedded)) return;
+    probeParentDom();
+    requestTheme();
+  }
+
   function startThemeWatch() {
     watchParentDom();
+    fastProbe();
+
     if (themeTimer) clearInterval(themeTimer);
     themeTimer = setInterval(function () {
       if (rejected) return;
-      probeParentDom();
       requestTheme();
-    }, 800);
+    }, 150);
+
+    window.addEventListener('focus', syncNow, false);
+    window.addEventListener('pageshow', syncNow, false);
 
     if (window.matchMedia && !mqHandler) {
       var mq = window.matchMedia('(prefers-color-scheme: dark)');
