@@ -4,7 +4,8 @@
 const SOURCES = [
 //  { name: '羊角快车blog', url: 'https://jiaoblog.dpdns.org/rss.xml', home: 'https://jiaoblog.dpdns.org/', category: '技术', desc: '把有用的东西，合成你需要的模样', avatar: 'https://yangjiao.dpdns.org/images/avatar2.png' },
   { name: 'YuJing的记忆终端', url: 'https://yujingblog.top/rss.xml', home: 'https://yujingblog.top/', category: ['技术','人文'], desc: '记录一些无用的日常，和有光的时刻', avatar: 'https://yujingblog.top/assets/home/avatar.webp' },
-  { name: '咸鱼小窝', url: 'https://blog.fishqaq.com/rss.xml', home: 'https://blog.fishqaq.com/', category: '技术', desc: 'Think Different', avatar: 'https://blog.fishqaq.com/images/avatar.webp' }
+  { name: '咸鱼小窝', url: 'https://blog.fishqaq.com/rss.xml', home: 'https://blog.fishqaq.com/', category: '技术', desc: 'Think Different', avatar: 'https://blog.fishqaq.com/images/avatar.webp' }，
+  { name: '720 科技的博客', url: 'https://720info.top/atom.xml', home: 'https://720info.top/', category: '技术', desc: '用代码解决问题，用文字收藏平凡日子', avatar: 'https://s41.ax1x.com/2026/08/03/pm5dNl9.jpg' }
 ];
 
 
