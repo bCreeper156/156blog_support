@@ -8,7 +8,7 @@ body:
       value: |
         请提供**当初申请添加友链的那条 Issue 链接**（或邮件申请的原邮件），用于定位收录记录并验证身份；再勾选本次要改的内容，未变更项留空即可。
 
-        本渠道为 GitHub Issues，处理结果一律在**本 Issue 中回复通知，不通过邮件联系**；若你希望走邮件沟通，请改用邮件渠道申请。
+        本渠道为 GitHub Issues，处理结果一律在**本 Issue 中回复通知，不通过邮件联系**；
 
         修改申请在**每周日**统一处理，站点须持续满足须知要求（文章数 > 10、运营 > 3 个月、**原创占比 ≥ 80%** 等）。
 
@@ -19,7 +19,7 @@ body:
     attributes:
       label: 原申请 Issue 链接（或原邮件）
       description: 请贴出你当初申请添加友链的那条 Issue 的 URL，便于核验收录记录与身份；若当初通过邮件申请，请在此说明原邮件的发件邮箱与发送时间
-      placeholder: https://github.com/bCreeper156/blog_assets/issues/123
+      placeholder: https://github.com/bCreeper156/blog_assets/issues/123 或 example@example.com
     validations:
       required: true
 
