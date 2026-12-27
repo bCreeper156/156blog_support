@@ -763,21 +763,21 @@ nav .right {
   /* 品牌名左移，避免与汉堡重叠 */
   nav .brand-logo { left: 60px !important; transform: none !important; }
 
-  /* 将右侧导航变为侧滑抽屉 */
+  /* 将导航变为左侧滑抽屉 */
   nav .right {
     position: fixed;
     top: var(--nav-height);
-    right: 0;
+    left: 0;
     bottom: 0;
     width: 240px;
     max-width: 78vw;
     margin: 0 !important;
     padding: 8px 0;
     background: #1565c0;
-    box-shadow: -2px 0 8px rgba(0,0,0,0.25);
+    box-shadow: 2px 0 8px rgba(0,0,0,0.25);
     overflow-y: auto;
     z-index: 999;
-    transform: translateX(105%);
+    transform: translateX(-105%);
   }
   nav .right.is-open { transform: translateX(0); }
 
