@@ -1,0 +1,25 @@
+name: 💡 意见反馈
+description: 提出建议或改进想法
+title: "[反馈] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        欢迎提出建议，你的想法对我们很重要！
+
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: 你的建议
+      placeholder: 你希望增加或改进什么？
+    validations:
+      required: true
+
+  - type: textarea
+    id: scenario
+    attributes:
+      label: 使用场景 / 原因
+      description: 什么情况下需要这个功能，能解决什么问题
+    validations:
+      required: false
