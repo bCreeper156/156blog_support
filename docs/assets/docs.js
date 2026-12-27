@@ -206,7 +206,8 @@
   function initTheme() {
     var stored = null;
     try { stored = localStorage.getItem('blogjuhe-theme'); } catch (e) { /* ignore */ }
-    document.documentElement.classList.toggle('dark-mode', stored === 'dark');
+    var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    document.documentElement.classList.toggle('dark-mode', stored === 'dark' || (stored === null && prefersDark));
 
     document.getElementById('themeToggle').addEventListener('click', function () {
       var dark = document.documentElement.classList.toggle('dark-mode');

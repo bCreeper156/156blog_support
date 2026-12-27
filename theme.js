@@ -26,7 +26,9 @@
     document.documentElement.classList.toggle('dark-mode', theme === DARK);
   }
 
-  applyTheme(readTheme() === DARK ? DARK : LIGHT);
+  const stored = readTheme();
+  const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  applyTheme(stored === DARK || (stored === null && prefersDark) ? DARK : LIGHT);
 
   document.addEventListener('DOMContentLoaded', () => {
     const toggle = document.getElementById('darkModeToggle');

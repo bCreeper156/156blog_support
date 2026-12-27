@@ -1,0 +1,494 @@
+/* ========== 岁末红主题（12/15 - 次年 1/15） ==========
+   由 seasonal.js 在 <html> 上切换 .red-season；深浅色沿用 .dark-mode。
+   按 data-theme-scope 分层覆盖，避免各页面样式互相干扰。 */
+
+/* ---------------- Material 3（嵌入模式）色彩令牌 ---------------- */
+html.red-season {
+  --md-sys-color-primary: #b3261e;
+  --md-sys-color-on-primary: #ffffff;
+  --md-sys-color-primary-container: #f9dedc;
+  --md-sys-color-on-primary-container: #410e0b;
+  --md-sys-color-secondary: #77584f;
+  --md-sys-color-on-secondary: #ffffff;
+  --md-sys-color-secondary-container: #ffdad1;
+  --md-sys-color-on-secondary-container: #2b130d;
+  --md-sys-color-tertiary: #7c514a;
+  --md-sys-color-surface: #fdf7f6;
+  --md-sys-color-surface-container-lowest: #ffffff;
+  --md-sys-color-surface-container-low: #f9efee;
+  --md-sys-color-surface-container: #f5e6e5;
+  --md-sys-color-surface-container-high: #f0dbda;
+  --md-sys-color-surface-container-highest: #e9cfce;
+  --md-sys-color-on-surface: #231917;
+  --md-sys-color-on-surface-variant: #53433f;
+  --md-sys-color-outline: #85736e;
+  --md-sys-color-outline-variant: #d8c2be;
+  --md-sys-color-inverse-surface: #382e2c;
+  --md-sys-color-inverse-on-surface: #ffedea;
+  --md-sys-color-error: #8c3a32;
+  --md-sys-color-error-container: #f3dad6;
+  --md-sys-color-on-error-container: #4a1a16;
+
+  --md-sys-elevation-1: 0 1px 2px rgba(95, 20, 18, .14), 0 1px 3px 1px rgba(95, 20, 18, .07);
+  --md-sys-elevation-2: 0 2px 6px 2px rgba(95, 20, 18, .10), 0 1px 2px rgba(95, 20, 18, .14);
+}
+
+html.red-season.dark-mode {
+  --md-sys-color-primary: #f2b8b5;
+  --md-sys-color-on-primary: #601410;
+  --md-sys-color-primary-container: #8c1d18;
+  --md-sys-color-on-primary-container: #f9dedc;
+  --md-sys-color-secondary: #e7bdb0;
+  --md-sys-color-on-secondary: #442c24;
+  --md-sys-color-secondary-container: #5c3c32;
+  --md-sys-color-on-secondary-container: #ffdad1;
+  --md-sys-color-tertiary: #e8b7b0;
+  --md-sys-color-surface: #1a1211;
+  --md-sys-color-surface-container-lowest: #140d0c;
+  --md-sys-color-surface-container-low: #211716;
+  --md-sys-color-surface-container: #271c1a;
+  --md-sys-color-surface-container-high: #2f2321;
+  --md-sys-color-surface-container-highest: #392b29;
+  --md-sys-color-on-surface: #f2dedc;
+  --md-sys-color-on-surface-variant: #d8c2be;
+  --md-sys-color-outline: #a08d88;
+  --md-sys-color-outline-variant: #53433f;
+  --md-sys-color-inverse-surface: #e7d3d0;
+  --md-sys-color-inverse-on-surface: #382e2c;
+  --md-sys-color-error: #f2b8b5;
+  --md-sys-color-error-container: #8c1d18;
+  --md-sys-color-on-error-container: #f9dedc;
+}
+
+/* ---------------- M2 页面（blog_world / submit / go）浅色 ---------------- */
+html.red-season[data-theme-scope="m2"]:not(.blog-world-embed) body {
+  background: #fdf4f4;
+}
+html.red-season[data-theme-scope="m2"]:not(.blog-world-embed) nav {
+  background: #c62828 !important;
+}
+html.red-season[data-theme-scope="m2"]:not(.blog-world-embed) .btn,
+html.red-season[data-theme-scope="m2"]:not(.blog-world-embed) .btn-large,
+html.red-season[data-theme-scope="m2"]:not(.blog-world-embed) .btn-small {
+  background-color: #c62828;
+}
+html.red-season[data-theme-scope="m2"]:not(.blog-world-embed) .btn:hover,
+html.red-season[data-theme-scope="m2"]:not(.blog-world-embed) .btn-large:hover,
+html.red-season[data-theme-scope="m2"]:not(.blog-world-embed) .btn-small:hover {
+  background-color: #b71c1c;
+}
+html.red-season[data-theme-scope="m2"]:not(.blog-world-embed) .btn-flat,
+html.red-season[data-theme-scope="m2"]:not(.blog-world-embed) .shuttle-actions .btn-flat,
+html.red-season[data-theme-scope="m2"]:not(.blog-world-embed) .submit-actions .btn-flat {
+  color: #c62828;
+}
+html.red-season[data-theme-scope="m2"]:not(.blog-world-embed) .search-container,
+html.red-season[data-theme-scope="m2"]:not(.blog-world-embed) .site-blog-item,
+html.red-season[data-theme-scope="m2"]:not(.blog-world-embed) .shuttle-box,
+html.red-season[data-theme-scope="m2"]:not(.blog-world-embed) .shuttle-result,
+html.red-season[data-theme-scope="m2"]:not(.blog-world-embed) .submit-box {
+  background: #fffafa;
+}
+html.red-season[data-theme-scope="m2"]:not(.blog-world-embed) .shuttle-result {
+  border-color: #f0d6d4;
+}
+html.red-season[data-theme-scope="m2"]:not(.blog-world-embed) .search-prefix,
+html.red-season[data-theme-scope="m2"]:not(.blog-world-embed) .blog-desc,
+html.red-season[data-theme-scope="m2"]:not(.blog-world-embed) .blog-empty,
+html.red-season[data-theme-scope="m2"]:not(.blog-world-embed) .card .card-subtitle,
+html.red-season[data-theme-scope="m2"]:not(.blog-world-embed) .loader-text,
+html.red-season[data-theme-scope="m2"]:not(.blog-world-embed) .empty-state,
+html.red-season[data-theme-scope="m2"]:not(.blog-world-embed) .site-footer,
+html.red-season[data-theme-scope="m2"]:not(.blog-world-embed) .shuttle-note,
+html.red-season[data-theme-scope="m2"]:not(.blog-world-embed) .shuttle-url,
+html.red-season[data-theme-scope="m2"]:not(.blog-world-embed) .shuttle-tip,
+html.red-season[data-theme-scope="m2"]:not(.blog-world-embed) .disclaimer-block,
+html.red-season[data-theme-scope="m2"]:not(.blog-world-embed) .submit-note {
+  color: #8a6864;
+}
+html.red-season[data-theme-scope="m2"]:not(.blog-world-embed) .section-title {
+  color: #5d3434;
+}
+html.red-season[data-theme-scope="m2"]:not(.blog-world-embed) .section-title .material-icons,
+html.red-season[data-theme-scope="m2"]:not(.blog-world-embed) .card .card-action a,
+html.red-season[data-theme-scope="m2"]:not(.blog-world-embed) .site-footer a,
+html.red-season[data-theme-scope="m2"]:not(.blog-world-embed) .input-field label.active {
+  color: #c62828 !important;
+}
+html.red-season[data-theme-scope="m2"]:not(.blog-world-embed) #categoryChips .chip.active {
+  background: #c62828 !important;
+  color: #fff !important;
+}
+html.red-season[data-theme-scope="m2"]:not(.blog-world-embed) .site-blog-item,
+html.red-season[data-theme-scope="m2"]:not(.blog-world-embed) .shuttle-result h5 {
+  color: #3b2020;
+}
+html.red-season[data-theme-scope="m2"]:not(.blog-world-embed) .site-blog-item::before {
+  background: #c62828;
+}
+html.red-season[data-theme-scope="m2"]:not(.blog-world-embed) .blog-avatar,
+html.red-season[data-theme-scope="m2"]:not(.blog-world-embed) .blog-cat,
+html.red-season[data-theme-scope="m2"]:not(.blog-world-embed) .chip {
+  background: #fdecea !important;
+  color: #c62828 !important;
+}
+html.red-season[data-theme-scope="m2"]:not(.blog-world-embed) .blog-avatar-fallback {
+  background: #b71c1c;
+  color: #fff;
+}
+html.red-season[data-theme-scope="m2"]:not(.blog-world-embed) .card .card-title {
+  color: #3b2020;
+}
+html.red-season[data-theme-scope="m2"]:not(.blog-world-embed) .card .card-description {
+  color: #5d3434;
+}
+html.red-season[data-theme-scope="m2"]:not(.blog-world-embed) .card .card-action {
+  border-top-color: #f0d6d4 !important;
+}
+html.red-season[data-theme-scope="m2"]:not(.blog-world-embed) .card-thumb {
+  background: #f3e5e5;
+}
+html.red-season[data-theme-scope="m2"]:not(.blog-world-embed) .spinner-blue .circle {
+  border-color: #c62828 !important;
+}
+html.red-season[data-theme-scope="m2"]:not(.blog-world-embed) .submit-result {
+  background: #fdecea;
+  color: #b71c1c;
+}
+html.red-season[data-theme-scope="m2"]:not(.blog-world-embed) .input-field input:focus:not([readonly]) {
+  border-bottom-color: #c62828;
+  box-shadow: 0 1px 0 0 #c62828;
+}
+html.red-season[data-theme-scope="m2"]:not(.blog-world-embed) nav .right {
+  background: #b71c1c;
+}
+
+/* ---------------- M2 页面深色 ---------------- */
+html.red-season.dark-mode[data-theme-scope="m2"]:not(.blog-world-embed) body {
+  background: #1a1213;
+}
+html.red-season.dark-mode[data-theme-scope="m2"]:not(.blog-world-embed) nav,
+html.red-season.dark-mode[data-theme-scope="m2"]:not(.blog-world-embed) nav .right {
+  background: #2a1517 !important;
+}
+html.red-season.dark-mode[data-theme-scope="m2"]:not(.blog-world-embed) .btn,
+html.red-season.dark-mode[data-theme-scope="m2"]:not(.blog-world-embed) .btn-large,
+html.red-season.dark-mode[data-theme-scope="m2"]:not(.blog-world-embed) .btn-small {
+  background-color: #b71c1c;
+}
+html.red-season.dark-mode[data-theme-scope="m2"]:not(.blog-world-embed) .btn:hover,
+html.red-season.dark-mode[data-theme-scope="m2"]:not(.blog-world-embed) .btn-large:hover,
+html.red-season.dark-mode[data-theme-scope="m2"]:not(.blog-world-embed) .btn-small:hover {
+  background-color: #c62828;
+}
+html.red-season.dark-mode[data-theme-scope="m2"]:not(.blog-world-embed) .btn-flat,
+html.red-season.dark-mode[data-theme-scope="m2"]:not(.blog-world-embed) .shuttle-actions .btn-flat,
+html.red-season.dark-mode[data-theme-scope="m2"]:not(.blog-world-embed) .submit-actions .btn-flat,
+html.red-season.dark-mode[data-theme-scope="m2"]:not(.blog-world-embed) .card .card-action a,
+html.red-season.dark-mode[data-theme-scope="m2"]:not(.blog-world-embed) .site-footer a,
+html.red-season.dark-mode[data-theme-scope="m2"]:not(.blog-world-embed) .section-title .material-icons,
+html.red-season.dark-mode[data-theme-scope="m2"]:not(.blog-world-embed) .input-field label.active {
+  color: #ff9e99 !important;
+}
+html.red-season.dark-mode[data-theme-scope="m2"]:not(.blog-world-embed) .card,
+html.red-season.dark-mode[data-theme-scope="m2"]:not(.blog-world-embed) .search-container,
+html.red-season.dark-mode[data-theme-scope="m2"]:not(.blog-world-embed) .site-blog-item,
+html.red-season.dark-mode[data-theme-scope="m2"]:not(.blog-world-embed) .shuttle-box,
+html.red-season.dark-mode[data-theme-scope="m2"]:not(.blog-world-embed) .shuttle-result,
+html.red-season.dark-mode[data-theme-scope="m2"]:not(.blog-world-embed) .submit-box {
+  background: #261819;
+}
+html.red-season.dark-mode[data-theme-scope="m2"]:not(.blog-world-embed) .shuttle-result {
+  border-color: #4c2b2e;
+}
+html.red-season.dark-mode[data-theme-scope="m2"]:not(.blog-world-embed) .site-blog-item,
+html.red-season.dark-mode[data-theme-scope="m2"]:not(.blog-world-embed) .section-title,
+html.red-season.dark-mode[data-theme-scope="m2"]:not(.blog-world-embed) .card .card-description,
+html.red-season.dark-mode[data-theme-scope="m2"]:not(.blog-world-embed) .shuttle-result h5,
+html.red-season.dark-mode[data-theme-scope="m2"]:not(.blog-world-embed) .submit-box h4 {
+  color: #f3e2e0;
+}
+html.red-season.dark-mode[data-theme-scope="m2"]:not(.blog-world-embed) .card .card-title {
+  color: #fff5f5;
+}
+html.red-season.dark-mode[data-theme-scope="m2"]:not(.blog-world-embed) .search-prefix,
+html.red-season.dark-mode[data-theme-scope="m2"]:not(.blog-world-embed) .blog-desc,
+html.red-season.dark-mode[data-theme-scope="m2"]:not(.blog-world-embed) .card .card-subtitle,
+html.red-season.dark-mode[data-theme-scope="m2"]:not(.blog-world-embed) .blog-empty,
+html.red-season.dark-mode[data-theme-scope="m2"]:not(.blog-world-embed) .loader-text,
+html.red-season.dark-mode[data-theme-scope="m2"]:not(.blog-world-embed) .empty-state,
+html.red-season.dark-mode[data-theme-scope="m2"]:not(.blog-world-embed) .site-footer,
+html.red-season.dark-mode[data-theme-scope="m2"]:not(.blog-world-embed) .shuttle-note,
+html.red-season.dark-mode[data-theme-scope="m2"]:not(.blog-world-embed) .shuttle-url,
+html.red-season.dark-mode[data-theme-scope="m2"]:not(.blog-world-embed) .shuttle-tip,
+html.red-season.dark-mode[data-theme-scope="m2"]:not(.blog-world-embed) .disclaimer-block,
+html.red-season.dark-mode[data-theme-scope="m2"]:not(.blog-world-embed) .submit-note,
+html.red-season.dark-mode[data-theme-scope="m2"]:not(.blog-world-embed) .submit-box .input-field label {
+  color: #c9a7a5;
+}
+html.red-season.dark-mode[data-theme-scope="m2"]:not(.blog-world-embed) .site-blog-item::before {
+  background: #ef5350;
+}
+html.red-season.dark-mode[data-theme-scope="m2"]:not(.blog-world-embed) .blog-avatar,
+html.red-season.dark-mode[data-theme-scope="m2"]:not(.blog-world-embed) .blog-cat,
+html.red-season.dark-mode[data-theme-scope="m2"]:not(.blog-world-embed) .chip {
+  background: #452125 !important;
+  color: #ffcdd2 !important;
+  box-shadow: inset 0 0 0 1px rgba(255, 205, 210, .18);
+}
+html.red-season.dark-mode[data-theme-scope="m2"]:not(.blog-world-embed) .blog-avatar-fallback {
+  background: #b71c1c;
+  color: #fff;
+}
+html.red-season.dark-mode[data-theme-scope="m2"]:not(.blog-world-embed) #categoryChips .chip.active {
+  background: #b71c1c !important;
+  color: #fff !important;
+  box-shadow: 0 2px 6px rgba(183, 28, 28, .45);
+}
+html.red-season.dark-mode[data-theme-scope="m2"]:not(.blog-world-embed) #categoryChips .chip:hover {
+  background: #5a2c30 !important;
+  color: #ffcdd2 !important;
+}
+html.red-season.dark-mode[data-theme-scope="m2"]:not(.blog-world-embed) #categoryChips .chip.active:hover {
+  background: #c62828 !important;
+  color: #fff !important;
+}
+html.red-season.dark-mode[data-theme-scope="m2"]:not(.blog-world-embed) .card .card-action {
+  border-top-color: #4c2b2e !important;
+}
+html.red-season.dark-mode[data-theme-scope="m2"]:not(.blog-world-embed) .spinner-blue .circle {
+  border-color: #ef5350 !important;
+}
+html.red-season.dark-mode[data-theme-scope="m2"]:not(.blog-world-embed) .submit-result {
+  background: #4e1f22;
+  color: #ffcdd2;
+}
+html.red-season.dark-mode[data-theme-scope="m2"]:not(.blog-world-embed) .submit-box input,
+html.red-season.dark-mode[data-theme-scope="m2"]:not(.blog-world-embed) .submit-box textarea,
+html.red-season.dark-mode[data-theme-scope="m2"]:not(.blog-world-embed) .search-container input {
+  color: #ffe4e6;
+}
+
+/* ---------------- 文档站浅色 ---------------- */
+html.red-season[data-theme-scope="docs"] {
+  --bg: #fdf5f4;
+  --panel: #fffaf9d9;
+  --panel-solid: #fffafa;
+  --ink: #3b1e1c;
+  --ink-soft: #603b38;
+  --muted: #916e6a;
+  --line: #eed9d6;
+  --accent: #b3261e;
+  --accent-soft: #fdecea;
+  --code-bg: #f9ecea;
+  --shadow: 0 10px 30px rgba(120, 30, 25, .09);
+}
+
+/* ---------------- 文档站深色 ---------------- */
+html.red-season.dark-mode[data-theme-scope="docs"] {
+  --bg: #181111;
+  --panel: #221718;
+  --panel-solid: #271b1c;
+  --ink: #f7e6e4;
+  --ink-soft: #d9bdb9;
+  --muted: #aa8a86;
+  --line: #44302f;
+  --accent: #ff9e99;
+  --accent-soft: #3e2223;
+  --code-bg: #1f1616;
+  --shadow: 0 10px 30px rgba(0, 0, 0, .25);
+}
+
+/* ---------------- 支持站首页深色（基础） ---------------- */
+html.dark-mode[data-theme-scope="support"] body {
+  background-color: #121b16;
+  color: #dcebdd;
+}
+html.dark-mode[data-theme-scope="support"] .support-container {
+  background-color: #18241ce6;
+  border-color: #2c3f32;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, .22);
+}
+html.dark-mode[data-theme-scope="support"] .blog-header { border-bottom-color: #2c3f32; }
+html.dark-mode[data-theme-scope="support"] .blog-title { color: #dcebdd; }
+html.dark-mode[data-theme-scope="support"] .blog-title span { color: #86a08e; }
+html.dark-mode[data-theme-scope="support"] .tagline {
+  color: #b0c8b6;
+  border-left-color: #4f8e6b;
+  background: linear-gradient(to right, #1c2a21, transparent);
+}
+html.dark-mode[data-theme-scope="support"] .entry-card {
+  background: #1b2820;
+  border-color: #2c3f32;
+  box-shadow: none;
+}
+html.dark-mode[data-theme-scope="support"] .entry-card:hover {
+  background: #223228;
+  border-color: #7fc79a;
+  box-shadow: 0 10px 20px -8px rgba(0, 0, 0, .3);
+}
+html.dark-mode[data-theme-scope="support"] .card-icon { color: #7fc79a; }
+html.dark-mode[data-theme-scope="support"] .card-title { color: #dcebdd; }
+html.dark-mode[data-theme-scope="support"] .card-desc { color: #b0c8b6; }
+html.dark-mode[data-theme-scope="support"] .entry-btn {
+  background: #20372a;
+  border-color: #3a6048;
+  color: #a8ddb9;
+}
+html.dark-mode[data-theme-scope="support"] .entry-btn:hover {
+  background: #2b4a38;
+  border-color: #7fc79a;
+  color: #dcebdd;
+}
+html.dark-mode[data-theme-scope="support"] .blog-footer {
+  border-top-color: #2c3f32;
+  color: #86a08e;
+}
+html.dark-mode[data-theme-scope="support"] .footer-links a {
+  color: #7fc79a;
+  border-bottom-color: #3a6048;
+}
+html.dark-mode[data-theme-scope="support"] .footer-links a:hover {
+  color: #dcebdd;
+  border-bottom-color: #7fc79a;
+}
+html.dark-mode[data-theme-scope="support"] .theme-toggle {
+  background: #1b2820;
+  border-color: #2c3f32;
+  color: #dcebdd;
+}
+html.dark-mode[data-theme-scope="support"] .theme-toggle:hover {
+  background: #20372a;
+  border-color: #7fc79a;
+}
+
+/* ---------------- 支持站首页 · 岁末红浅色 ---------------- */
+html.red-season[data-theme-scope="support"] body {
+  background-color: #fdf4f4;
+  color: #3b1e1c;
+}
+html.red-season[data-theme-scope="support"] .support-container {
+  background-color: #fffaf9d9;
+  border-color: #f0d6d4;
+  box-shadow: 0 12px 30px rgba(140, 30, 25, .08), 0 4px 10px rgba(140, 30, 25, .02);
+}
+html.red-season[data-theme-scope="support"] .blog-header { border-bottom-color: #efd5d3; }
+html.red-season[data-theme-scope="support"] .blog-title { color: #8c1d18; }
+html.red-season[data-theme-scope="support"] .blog-title span { color: #b5655e; }
+html.red-season[data-theme-scope="support"] .tagline {
+  color: #6b3632;
+  border-left-color: #e57373;
+  background: linear-gradient(to right, #fbe9e7, transparent);
+}
+html.red-season[data-theme-scope="support"] .entry-card {
+  background: #fffafa;
+  border-color: #f0d6d4;
+  box-shadow: 0 2px 8px rgba(140, 30, 25, .02);
+}
+html.red-season[data-theme-scope="support"] .entry-card:hover {
+  border-color: #e57373;
+  background: #ffffff;
+  box-shadow: 0 10px 20px -8px rgba(140, 30, 25, .14);
+}
+html.red-season[data-theme-scope="support"] .card-icon { color: #c62828; }
+html.red-season[data-theme-scope="support"] .card-title { color: #8c1d18; }
+html.red-season[data-theme-scope="support"] .card-desc { color: #633b38; }
+html.red-season[data-theme-scope="support"] .entry-btn {
+  background: #fdecea;
+  border-color: #ef9a9a;
+  color: #8c1d18;
+}
+html.red-season[data-theme-scope="support"] .entry-btn:hover {
+  background: #f9dcda;
+  border-color: #e57373;
+  color: #5c100d;
+}
+html.red-season[data-theme-scope="support"] .blog-footer {
+  border-top-color: #efd5d3;
+  color: #8c6864;
+}
+html.red-season[data-theme-scope="support"] .footer-links a {
+  color: #b3261e;
+  border-bottom-color: #e6bcb8;
+}
+html.red-season[data-theme-scope="support"] .footer-links a:hover {
+  color: #8c1d18;
+  border-bottom-color: #c62828;
+}
+html.red-season[data-theme-scope="support"] .theme-toggle {
+  background: #fffafa;
+  border-color: #f0d6d4;
+  color: #8c1d18;
+}
+html.red-season[data-theme-scope="support"] .theme-toggle:hover {
+  background: #fdecea;
+  border-color: #e57373;
+}
+
+/* ---------------- 支持站首页 · 岁末红深色 ---------------- */
+html.red-season.dark-mode[data-theme-scope="support"] body {
+  background-color: #1a1212;
+  color: #f4e2e0;
+}
+html.red-season.dark-mode[data-theme-scope="support"] .support-container {
+  background-color: #241819e6;
+  border-color: #4a2b2c;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, .3);
+}
+html.red-season.dark-mode[data-theme-scope="support"] .blog-header { border-bottom-color: #4a2b2c; }
+html.red-season.dark-mode[data-theme-scope="support"] .blog-title { color: #ffcdd2; }
+html.red-season.dark-mode[data-theme-scope="support"] .blog-title span { color: #c99a98; }
+html.red-season.dark-mode[data-theme-scope="support"] .tagline {
+  color: #d8b8b5;
+  border-left-color: #ef5350;
+  background: linear-gradient(to right, #2c1a1b, transparent);
+}
+html.red-season.dark-mode[data-theme-scope="support"] .entry-card {
+  background: #2a1c1d;
+  border-color: #4a2b2c;
+  box-shadow: none;
+}
+html.red-season.dark-mode[data-theme-scope="support"] .entry-card:hover {
+  background: #362324;
+  border-color: #ef5350;
+  box-shadow: 0 10px 20px -8px rgba(0, 0, 0, .35);
+}
+html.red-season.dark-mode[data-theme-scope="support"] .card-icon { color: #ff8a80; }
+html.red-season.dark-mode[data-theme-scope="support"] .card-title { color: #ffcdd2; }
+html.red-season.dark-mode[data-theme-scope="support"] .card-desc { color: #d8b8b5; }
+html.red-season.dark-mode[data-theme-scope="support"] .entry-btn {
+  background: #452126;
+  border-color: #7a363b;
+  color: #ffcdd2;
+}
+html.red-season.dark-mode[data-theme-scope="support"] .entry-btn:hover {
+  background: #5c282e;
+  border-color: #ef5350;
+  color: #fff;
+}
+html.red-season.dark-mode[data-theme-scope="support"] .blog-footer {
+  border-top-color: #4a2b2c;
+  color: #b8928e;
+}
+html.red-season.dark-mode[data-theme-scope="support"] .footer-links a {
+  color: #ff9e99;
+  border-bottom-color: #7a363b;
+}
+html.red-season.dark-mode[data-theme-scope="support"] .footer-links a:hover {
+  color: #ffcdd2;
+  border-bottom-color: #ff9e99;
+}
+html.red-season.dark-mode[data-theme-scope="support"] .theme-toggle {
+  background: #2a1c1d;
+  border-color: #4a2b2c;
+  color: #ffcdd2;
+}
+html.red-season.dark-mode[data-theme-scope="support"] .theme-toggle:hover {
+  background: #452126;
+  border-color: #ef5350;
+}
+
+/* ---------------- 首页主题切换按钮图标 ---------------- */
+#darkModeToggle .icon-moon { display: none; }
+html.dark-mode #darkModeToggle .icon-sun { display: none; }
+html.dark-mode #darkModeToggle .icon-moon { display: block; }
