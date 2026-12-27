@@ -12,9 +12,9 @@ body:
   - type: input
     id: target
     attributes:
-      label: 举报对象
-      description: 链接 / 用户ID / 内容ID / 具体位置
-      placeholder: 例如：https://example.com/post/123
+      label: 举报对象或156博客文章
+      description: 博客链接位置-用户名-评论内容 或者 博客文章
+      placeholder: 例如：https://156blog.pages.dev/articles/1/index.html - 测试用户 - 测试评论 或 https://156blog.pages.dev/articles/1/index.html
     validations:
       required: true
 
