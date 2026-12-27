@@ -1,0 +1,47 @@
+name: 🚨 内容/行为举报
+description: 举报违规内容或违规行为
+title: "[举报] "
+labels: ["report"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        请提供尽可能详细的信息，我们会尽快核实处理。
+        > ⚠️ 请勿在此提交密码、密钥等敏感信息。
+
+  - type: input
+    id: target
+    attributes:
+      label: 举报对象
+      description: 链接 / 用户ID / 内容ID / 具体位置
+      placeholder: 例如：https://example.com/post/123
+    validations:
+      required: true
+
+  - type: dropdown
+    id: reason
+    attributes:
+      label: 举报原因
+      options:
+        - 垃圾广告 / 骚扰
+        - 违规违法内容
+        - 侵犯权益（版权、隐私等）
+        - 其他
+    validations:
+      required: true
+
+  - type: textarea
+    id: detail
+    attributes:
+      label: 详细说明
+      placeholder: 请描述具体情况
+    validations:
+      required: true
+
+  - type: textarea
+    id: evidence
+    attributes:
+      label: 证据截图
+      description: 可拖拽上传截图或粘贴链接
+    validations:
+      required: false
