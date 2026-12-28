@@ -4,9 +4,13 @@ import { mkdirSync, writeFileSync } from "node:fs";
 const REPO = process.env.GITHUB_REPOSITORY;
 const TOKEN = process.env.GH_TOKEN;
 
+const LABEL_APPROVED = "已收录";
+const LABEL_STALE = "过期";
+
+// 统一给 API 路径加引号，避免 & 被 shell 当成后台操作符
 function gh(api) {
   return JSON.parse(
-    execSync(`gh api ${api}`, {
+    execSync(`gh api '${api}'`, {
       env: { ...process.env, GH_TOKEN: TOKEN },
       encoding: "utf8",
       maxBuffer: 1024 * 1024 * 16,
@@ -23,7 +27,11 @@ function field(body, label) {
 
 async function headOk(url) {
   try {
-    const r = await fetch(url, { method: "HEAD", redirect: "follow" });
+    const r = await fetch(url, {
+      method: "HEAD",
+      redirect: "follow",
+      signal: AbortSignal.timeout(10000),
+    });
     const ct = r.headers.get("content-type") || "";
     return r.ok && /^image\/(png|svg\+xml|webp|gif|jpeg|avif)/.test(ct);
   } catch {
@@ -32,17 +40,19 @@ async function headOk(url) {
 }
 
 const issues = gh(
-  `repos/${REPO}/issues?labels=approved&state=open&per_page=100`
+  `repos/${REPO}/issues?labels=${encodeURIComponent(LABEL_APPROVED)}&state=open&per_page=100`
 );
 
 const items = [];
 for (const it of issues) {
   if (it.pull_request) continue;
+  // 已被判定过期的站点不再生成回博客列表
+  if ((it.labels || []).some((l) => l.name === LABEL_STALE)) continue;
   const rec = {
     name: field(it.body, "博客名称"),
-    url: field(it.body, "链接"),
-    intro: field(it.body, "简介"),
-    icon: field(it.body, "透明图标"),
+    url: field(it.body, "博客链接"),
+    intro: field(it.body, "博客简介"),
+    icon: field(it.body, "博客图标在线链接"),
   };
   if (!rec.name || !rec.url || !rec.icon) continue;
   if (!/^https:\/\//.test(rec.url) || !/^https:\/\//.test(rec.icon)) {
