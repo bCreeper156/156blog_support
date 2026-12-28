@@ -2,22 +2,25 @@ name: Check stale blogs
 
 on:
   schedule:
-    - cron: "0 3 * * 1"   # 每周一 11:00 北京时间
+    - cron: "7 3 * * 1"   # UTC 周一 03:07 ≈ 北京周一 11:07（避开整点排队）
   workflow_dispatch:
 
 permissions:
-  contents: read
-  issues: write
+  contents: read          # 只读代码；若要把剔除后的 blogs.json 提交回仓库，改成 write
+  issues: write           # 评论 issue + 打「过期」标签必需
 
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 25   # 大量站点探测，放宽避免被误杀
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-node@v4
-        with: { node-version: "20" }
+        with:
+          node-version: "20"
+
       - name: Recheck icons and sites
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ github.token }}   # 比 secrets.GITHUB_TOKEN 更稳；gh CLI 自动读取
         run: node scripts/check.mjs
